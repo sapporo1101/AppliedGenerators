@@ -7,6 +7,11 @@ on:
 permissions:
   contents: write
 
+env:
+  JAVA_VERSION: 25
+  CURSEFORGE_ID: 1320369
+  MODRINTH_ID: y1qmWFWM
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,28 +19,48 @@ jobs:
       - name: Checkout sources
         uses: actions/checkout@v4
       - name: Setup Java
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: 'temurin'
-          java-version: 25
+          java-version: ${{ env.JAVA_VERSION }}
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.6.1'
+      - name: Setup Environment Variables
+        shell: bash
+        run: |
+          echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_ENV
+          cat gradle.properties | grep minecraft_version | sed -n -r "s/^minecraft_version=(.+)$/\1/p" | xargs -I {} echo "MINECRAFT_VERSION={}" >> $GITHUB_ENV
       - name: Set Project Version
         shell: bash
         run: |
-          declare GITHUB_REF_NAME=${{ github.ref_name }}
-          declare VERSION=${GITHUB_REF_NAME#v}
           sed -i -r "s/^mod_version=.+$/mod_version=$VERSION/" gradle.properties
-          echo $VERSION
       - name: Build with Gradle
         run: |
           gradle runData
           gradle build
-      - name: Upload Build Artifacts
+      - name: Get File Name
+        shell: bash
         run: |
-          gh release create ${{ github.ref }} build/libs/*.jar \
-          --title "${{ github.ref_name }}"
-        env:
-          GH_TOKEN: ${{ github.token }}
+          basename -a build/libs/*.jar | awk '{print length($1), $1}' | sort -nk 1 | head -1 | sed -n -r "s/^[0-9]+ (.+)$/\1/p" | xargs -I {} echo "FILE_NAME={}" >> $GITHUB_ENV
+      - name: Publish (CurseForge/Modrinth/GitHub)
+        uses: Kir-Antipov/mc-publish@c23376546a97f5ba7984e94445da359459b14419
+        with:
+          curseforge-id: ${{ env.CURSEFORGE_ID }}
+          curseforge-token: "${{ secrets.CURSEFORGE_TOKEN }}"
+          
+          modrinth-id: ${{ env.MODRINTH_ID }}
+          modrinth-token: "${{ secrets.MODRINTH_TOKEN }}"
+          
+          github-tag: "${{ github.ref }}"
+          github-token: "${{ github.token }}"
+          github-generate-changelog: true
+
+          name: "${{ env.FILE_NAME }}"
+          version: "${{ env.VERSION }}"
+          version-type: release
+
+          loaders: neoforge
+          game-versions: "${{ env.MINECRAFT_VERSION }}"
+          java: "${{ env.JAVA_VERSION }}"
