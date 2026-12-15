@@ -65,8 +65,6 @@ public final class LavaTransformLogic {
 
                 for (var ingredient : recipe.value().ingredients) {
                     for (var stack : ingredient.getValues()) lavaCache.add(stack.value());
-
-                    // Don't break here unlike AE2's TransformLogic, otherwise unprocessed items will burn up
                 }
             }
         }

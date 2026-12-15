@@ -46,7 +46,7 @@ public class PatternBufferRenderer implements BlockEntityRenderer<@NotNull Patte
                     ItemDisplayContext.FIXED,
                     be.getLevel(),
                     null,
-                    // This is the random seed
+                    // random seed
                     (int) be.getBlockPos().asLong());
             state.blockItem = (stack.getItem() instanceof BlockItem);
         }
