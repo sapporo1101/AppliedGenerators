@@ -103,9 +103,6 @@ public abstract class AGIconButton extends Button implements ITooltip {
 
     protected abstract AGIcon getIcon();
 
-    /**
-     * Prioritized over {@link #getIcon()} if not null.
-     */
     @Nullable
     protected Item getItemOverlay() {
         return null;

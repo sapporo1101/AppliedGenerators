@@ -40,7 +40,6 @@ public class AGSettingToggleButton<T extends Enum<T>> extends AGIconButton {
         super(AGSettingToggleButton::onPress);
         this.onPress = onPress;
 
-        // Build a list of values (in order) that are valid w.r.t. the given predicate
         EnumSet<T> validValues = EnumSet.allOf(val.getDeclaringClass());
         validValues.removeIf(isValidValue.negate());
         validValues.removeIf(s -> !setting.getValues().contains(s));
@@ -67,8 +66,6 @@ public class AGSettingToggleButton<T extends Enum<T>> extends AGIconButton {
 
     private void triggerPress() {
         boolean backwards = false;
-        // This isn't great, but we don't get any information about right-clicks
-        // otherwise
         Screen currentScreen = Minecraft.getInstance().screen;
         if (currentScreen instanceof AEBaseScreen) {
             backwards = ((AEBaseScreen<?>) currentScreen).isHandlingRightClick();
