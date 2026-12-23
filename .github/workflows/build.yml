@@ -54,6 +54,7 @@ jobs:
           modrinth-token: "${{ secrets.MODRINTH_TOKEN }}"
           
           github-tag: "${{ github.ref }}"
+          github-name: "${{ github.ref_name }}"
           github-token: "${{ github.token }}"
           github-generate-changelog: true
 
