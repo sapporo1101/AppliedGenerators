@@ -49,6 +49,10 @@ jobs:
         with:
           curseforge-id: ${{ env.CURSEFORGE_ID }}
           curseforge-token: "${{ secrets.CURSEFORGE_TOKEN }}"
+          curseforge-dependencies: |
+            applied-energistics-2(required)
+            applied-flux(required)
+            glodium(required)
           
           modrinth-id: ${{ env.MODRINTH_ID }}
           modrinth-token: "${{ secrets.MODRINTH_TOKEN }}"
