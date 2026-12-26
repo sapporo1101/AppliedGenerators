@@ -1,5 +1,6 @@
 package io.github.sapporo1101.appgen.common;
 
+import appeng.blockentity.networking.CrystalResonanceGeneratorBlockEntity;
 import appeng.items.materials.MaterialItem;
 import com.glodblock.github.glodium.util.GlodCodecs;
 import com.glodblock.github.glodium.util.GlodUtil;
@@ -50,11 +51,15 @@ public class AGSingletons {
     public static BuddingEmberBlock BUDDING_EMBER_CHIPPED;
     public static BuddingEmberBlock BUDDING_EMBER_DAMAGED;
     public static Block EMBER_BLOCK;
+    public static Block IGNIX_BLOCK;
     public static SmelterBlock SMELTER;
+    public static AdvancedResonanceGeneratorBlock ADVANCED_RESONANCE_GENERATOR;
 
     public static CommonItem EMBER_CRYSTAL;
     public static CommonItem EMBER_CRYSTAL_CHARGED;
     public static CommonItem EMBER_DUST;
+    public static CommonItem IGNIX_CRYSTAL;
+    public static CommonItem IGNIX_DUST;
     public static CommonItem ORIGINATION_PRINT;
     public static CommonItem ORIGINATION_PROCESSOR;
     public static CommonItem ORIGINATION_PRESS;
@@ -110,11 +115,15 @@ public class AGSingletons {
         BUDDING_EMBER_CHIPPED = new BuddingEmberBlock();
         BUDDING_EMBER_DAMAGED = new BuddingEmberBlock();
         EMBER_BLOCK = new Block(stoneProps().strength(3, 8).requiresCorrectToolForDrops());
+        IGNIX_BLOCK = new Block(stoneProps().strength(3, 8).requiresCorrectToolForDrops());
         SMELTER = new SmelterBlock();
+        ADVANCED_RESONANCE_GENERATOR = new AdvancedResonanceGeneratorBlock();
 
         EMBER_CRYSTAL = new CommonItem();
         EMBER_CRYSTAL_CHARGED = new CommonItem();
         EMBER_DUST = new CommonItem();
+        IGNIX_CRYSTAL = new CommonItem();
+        IGNIX_DUST = new CommonItem();
         ORIGINATION_PRINT = new CommonItem();
         ORIGINATION_PROCESSOR = new CommonItem();
         ORIGINATION_PRESS = new CommonItem();
@@ -169,11 +178,15 @@ public class AGSingletons {
         regHandler.block("budding_ember_chipped", BUDDING_EMBER_CHIPPED);
         regHandler.block("budding_ember_damaged", BUDDING_EMBER_DAMAGED);
         regHandler.block("ember_block", EMBER_BLOCK);
+        regHandler.block("ignix_block", IGNIX_BLOCK);
         regHandler.block("smelter", SMELTER, SmelterBlockEntity.class, SmelterBlockEntity::new);
+        regHandler.block("advanced_resonance_generator", ADVANCED_RESONANCE_GENERATOR, CrystalResonanceGeneratorBlockEntity.class, AdvancedResonanceGeneratorBlockEntity::new);
 
         regHandler.item("ember_crystal", EMBER_CRYSTAL);
         regHandler.item("ember_crystal_charged", EMBER_CRYSTAL_CHARGED);
         regHandler.item("ember_dust", EMBER_DUST);
+        regHandler.item("ignix_crystal", IGNIX_CRYSTAL);
+        regHandler.item("ignix_dust", IGNIX_DUST);
         regHandler.item("printed_origination_processor", ORIGINATION_PRINT);
         regHandler.item("origination_processor", ORIGINATION_PROCESSOR);
         regHandler.item("origination_processor_press", ORIGINATION_PRESS);

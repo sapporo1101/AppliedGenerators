@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "appgen:block/advanced_resonance_generator"
+    },
+    "facing=down": {
+      "model": "appgen:block/advanced_resonance_generator",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "appgen:block/advanced_resonance_generator",
+      "x": 90
+    },
+    "facing=east": {
+      "model": "appgen:block/advanced_resonance_generator",
+      "x": 90,
+      "y": 90
+    },
+    "facing=south": {
+      "model": "appgen:block/advanced_resonance_generator",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "appgen:block/advanced_resonance_generator",
+      "x": 90,
+      "y": 270
+    }
+  }
+}

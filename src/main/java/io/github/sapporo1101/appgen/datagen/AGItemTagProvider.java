@@ -50,6 +50,8 @@ public class AGItemTagProvider extends ItemTagsProvider {
                 .addTag(AGTags.FLUX_GENERATORS);
         tag(AGTags.EMBER_DUST)
                 .add(AGSingletons.EMBER_DUST);
+        tag(AGTags.IGNIX_DUST)
+                .add(AGSingletons.IGNIX_DUST);
         tag(AGTags.COPPER_DUST)
                 .add(AGSingletons.COPPER_DUST);
         tag(AGTags.GOLD_DUST)
@@ -58,17 +60,24 @@ public class AGItemTagProvider extends ItemTagsProvider {
                 .add(AGSingletons.NETHERITE_DUST);
         tag(Tags.Items.DUSTS)
                 .addTag(AGTags.EMBER_DUST)
+                .addTag(AGTags.IGNIX_DUST)
                 .addTag(AGTags.COPPER_DUST)
                 .addTag(AGTags.GOLD_DUST)
                 .addTag(AGTags.NETHERITE_DUST);
         tag(AGTags.EMBER_BLOCK)
                 .add(AGSingletons.EMBER_BLOCK.asItem());
+        tag(AGTags.IGNIX_BLOCK)
+                .add(AGSingletons.IGNIX_BLOCK.asItem());
         tag(Tags.Items.STORAGE_BLOCKS)
-                .addTag(AGTags.EMBER_BLOCK);
+                .addTag(AGTags.EMBER_BLOCK)
+                .addTag(AGTags.IGNIX_BLOCK);
         tag(AGTags.EMBER_CRYSTAL)
                 .add(AGSingletons.EMBER_CRYSTAL);
+        tag(AGTags.IGNIX_CRYSTAL)
+                .add(AGSingletons.IGNIX_CRYSTAL);
         tag(Tags.Items.GEMS)
-                .addTag(AGTags.EMBER_CRYSTAL);
+                .addTag(AGTags.EMBER_CRYSTAL)
+                .addTag(AGTags.IGNIX_CRYSTAL);
         tag(ConventionTags.BUDDING_BLOCKS)
                 .add(AGSingletons.BUDDING_EMBER_DAMAGED.asItem())
                 .add(AGSingletons.BUDDING_EMBER_CHIPPED.asItem())

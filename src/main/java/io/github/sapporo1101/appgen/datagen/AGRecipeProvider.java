@@ -77,6 +77,30 @@ public class AGRecipeProvider extends RecipeProvider {
                 .requires(AGTags.EMBER_BLOCK)
                 .unlockedBy(HAS_ITEM, has(AGTags.EMBER_BLOCK))
                 .save(recipeOutput, AppliedGenerators.id("crafting/ember_crystal"));
+        // Ignix Block
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.IGNIX_BLOCK)
+                .pattern("II")
+                .pattern("II")
+                .define('I', AGSingletons.IGNIX_CRYSTAL)
+                .unlockedBy(HAS_ITEM, has(AGSingletons.IGNIX_CRYSTAL))
+                .save(recipeOutput, AppliedGenerators.id("crafting/ignix_block"));
+        // Ignix Crystal
+        ShapelessRecipeBuilder
+                .shapeless(RecipeCategory.MISC, AGSingletons.IGNIX_CRYSTAL, 4)
+                .requires(AGTags.IGNIX_BLOCK)
+                .unlockedBy(HAS_ITEM, has(AGTags.IGNIX_BLOCK))
+                .save(recipeOutput, AppliedGenerators.id("crafting/ignix_crystal"));
+        // Advanced Resonance Generator
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.ADVANCED_RESONANCE_GENERATOR)
+                .pattern("ABA")
+                .pattern("AEA")
+                .pattern("III")
+                .define('A', Items.AMETHYST_SHARD)
+                .define('B', AGTags.IGNIX_BLOCK)
+                .define('E', AGSingletons.EMBER_CRYSTAL_CHARGED)
+                .define('I', Items.IRON_INGOT)
+                .unlockedBy(HAS_ITEM, has(AGTags.IGNIX_BLOCK))
+                .save(recipeOutput, AppliedGenerators.id("crafting/advanced_resonance_generator"));
         // Flux Cell
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_CELL)
                 .pattern("RDR")
@@ -539,6 +563,10 @@ public class AGRecipeProvider extends RecipeProvider {
         InscriberRecipeBuilder.inscribe(AGSingletons.EMBER_CRYSTAL, AGSingletons.EMBER_DUST, 1)
                 .setMode(InscriberProcessType.INSCRIBE)
                 .save(recipeOutput, AppliedGenerators.id("inscriber/ember_dust"));
+        // Ignix Dust
+        InscriberRecipeBuilder.inscribe(AGSingletons.IGNIX_CRYSTAL, AGSingletons.IGNIX_DUST, 1)
+                .setMode(InscriberProcessType.INSCRIBE)
+                .save(recipeOutput, AppliedGenerators.id("inscriber/ignix_dust"));
         // Origination Circuit
         InscriberRecipeBuilder.inscribe(AGSingletons.EMBER_CRYSTAL, AGSingletons.ORIGINATION_PRINT, 1)
                 .setTop(Ingredient.of(AGSingletons.ORIGINATION_PRESS))
@@ -580,6 +608,13 @@ public class AGRecipeProvider extends RecipeProvider {
                 .input(Items.BLAZE_POWDER, 4)
                 .fluid(Fluids.LAVA, 100)
                 .save(recipeOutput, AppliedGenerators.id("assembler/ember_crystal"));
+        // Ignix Crystal
+        CrystalAssemblerRecipeBuilder.assemble(AGSingletons.IGNIX_CRYSTAL, 8)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 4)
+                .input(Items.REDSTONE, 4)
+                .input(Items.QUARTZ, 4)
+                .fluid(Fluids.LAVA, 100)
+                .save(recipeOutput, AppliedGenerators.id("assembler/ignix_crystal"));
         // Origination Processor
         CrystalAssemblerRecipeBuilder.assemble(AGSingletons.ORIGINATION_PROCESSOR, 4)
                 .input(AGSingletons.ORIGINATION_PRINT, 4)
@@ -629,6 +664,19 @@ public class AGRecipeProvider extends RecipeProvider {
                 .input(AGSingletons.EMBER_CRYSTAL, 64)
                 .fluid(Fluids.LAVA, 1000)
                 .save(recipeOutput, AppliedGenerators.id("reaction/charged_ember_crystal"));
+        // Ignix Crystal
+        ReactionChamberRecipeBuilder.react(AGSingletons.IGNIX_CRYSTAL, 64, 200000)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 16)
+                .input(Items.REDSTONE, 16)
+                .input(Items.QUARTZ, 16)
+                .fluid(Fluids.LAVA, 500)
+                .save(recipeOutput, AppliedGenerators.id("reaction/ignix_crystal"));
+        // Ignix Crystal (Duplicate)
+        ReactionChamberRecipeBuilder.react(AGSingletons.IGNIX_CRYSTAL, 64, 1000000)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 32)
+                .input(AGSingletons.IGNIX_DUST, 32)
+                .fluid(Fluids.LAVA, 500)
+                .save(recipeOutput, AppliedGenerators.id("reaction/ignix_crystal_duplicate"));
 
         // Genesis Synthesizer Recipes
         // Damaged Budding Ember
@@ -762,6 +810,19 @@ public class AGRecipeProvider extends RecipeProvider {
                 .input(AGSingletons.EMBER_CRYSTAL, 64)
                 .fluid(Fluids.LAVA, 1000)
                 .save(recipeOutput, AppliedGenerators.id("synthesizer/charged_ember_crystal"));
+        // Ignix Crystal
+        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.IGNIX_CRYSTAL, 64, 200000)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 16)
+                .input(Items.REDSTONE, 16)
+                .input(Items.QUARTZ, 16)
+                .fluid(Fluids.LAVA, 500)
+                .save(recipeOutput, AppliedGenerators.id("synthesizer/ignix_crystal"));
+        // Ignix Crystal (Duplicate)
+        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.IGNIX_CRYSTAL, 64, 1000000)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 32)
+                .input(AGSingletons.IGNIX_DUST, 32)
+                .fluid(Fluids.LAVA, 500)
+                .save(recipeOutput, AppliedGenerators.id("synthesizer/ignix_crystal_duplicate"));
         // Entro Crystal (Duplicate) (From Reaction Chamber)
         GenesisSynthesizerRecipeBuilder.synthesize(EAESingletons.ENTRO_CRYSTAL, 64, 100000)
                 .input(EAESingletons.ENTRO_DUST, 32)
@@ -775,6 +836,13 @@ public class AGRecipeProvider extends RecipeProvider {
                 .input(Items.LAPIS_LAZULI, 32)
                 .fluid(Fluids.WATER, 500)
                 .save(recipeOutput, AppliedGenerators.id("synthesizer/entro_infused_ingot"));
+        // Advanced Resonance Generator
+        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.ADVANCED_RESONANCE_GENERATOR, 1, 10000)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 1)
+                .input(AEBlocks.CRYSTAL_RESONANCE_GENERATOR, 1)
+                .input(AGSingletons.IGNIX_CRYSTAL, 1)
+                .input(Items.AMETHYST_SHARD, 2)
+                .save(recipeOutput, AppliedGenerators.id("synthesizer/advanced_resonance_generator"));
 
 
         // World Transformation Recipes
@@ -797,6 +865,25 @@ public class AGRecipeProvider extends RecipeProvider {
                 Ingredient.of(Items.GUNPOWDER),
                 Ingredient.of(Items.BLAZE_POWDER)
         );
+        // Ignix Crystal (Duplicate)
+        TransformRecipeBuilder.transform(
+                recipeOutput,
+                AppliedGenerators.id("transform/ignix_crystal_duplicate"),
+                AGSingletons.IGNIX_CRYSTAL, 1,
+                TransformCircumstance.fluid(FluidTags.LAVA),
+                Ingredient.of(AGSingletons.EMBER_CRYSTAL_CHARGED),
+                Ingredient.of(AGSingletons.IGNIX_DUST)
+        );
+        // Ignix Crystal
+        TransformRecipeBuilder.transform(
+                recipeOutput,
+                AppliedGenerators.id("transform/ignix_crystal"),
+                AGSingletons.IGNIX_CRYSTAL, 2,
+                TransformCircumstance.fluid(FluidTags.LAVA),
+                Ingredient.of(AGSingletons.EMBER_CRYSTAL_CHARGED),
+                Ingredient.of(Items.REDSTONE),
+                Ingredient.of(Items.QUARTZ)
+        );
 
         // Mekanism Recipes
         if (GlodUtil.checkMod(ModConstants.MEK)) {
@@ -804,6 +891,9 @@ public class AGRecipeProvider extends RecipeProvider {
             // Ember Dust
             ItemStackToItemStackRecipeBuilder.crushing(ItemStackIngredient.of(SizedIngredient.of(AGSingletons.EMBER_CRYSTAL, 1)), new ItemStack(AGSingletons.EMBER_DUST))
                     .build(recipeOutput.withConditions(new ModLoadedCondition(ModConstants.MEK)), AppliedGenerators.id("mekanism/crushing/ember_dust"));
+            // Ignix Dust
+            ItemStackToItemStackRecipeBuilder.crushing(ItemStackIngredient.of(SizedIngredient.of(AGSingletons.IGNIX_CRYSTAL, 1)), new ItemStack(AGSingletons.IGNIX_DUST))
+                    .build(recipeOutput.withConditions(new ModLoadedCondition(ModConstants.MEK)), AppliedGenerators.id("mekanism/crushing/ignix_dust"));
         }
     }
 }
