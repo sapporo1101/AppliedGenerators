@@ -6,7 +6,8 @@
     "refmap": "appgen.refmap.json",
     "mixins": ["GenericStackInvHandlerMixin", "ItemEntityMixin"],
     "client": [
-        "AbstractContainerScreenMixin"
+        "AbstractContainerScreenMixin",
+        "RecipeTypeMappingMixin"
     ],
     "injectors": {
         "defaultRequire": 1

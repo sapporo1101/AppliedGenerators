@@ -1,0 +1,7 @@
+{
+  "parent": "appgen:item/resonance_generator_part_base",
+  "textures": {
+    "front": "appgen:part/crystal_resonance_generator",
+    "particle": "appgen:part/crystal_resonance_generator"
+  }
+}

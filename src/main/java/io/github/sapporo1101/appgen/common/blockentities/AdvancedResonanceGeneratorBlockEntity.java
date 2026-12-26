@@ -11,7 +11,7 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
 public class AdvancedResonanceGeneratorBlockEntity extends CrystalResonanceGeneratorBlockEntity {
-    private final ResonancePowerSource powerSource = new ResonancePowerSource(this::markForUpdate);
+    private final ResonancePowerSource powerSource = new ResonancePowerSource(2, this::markForUpdate);
 
     public AdvancedResonanceGeneratorBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state) {
         super(type, pos, state);

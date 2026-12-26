@@ -4,19 +4,19 @@ import appeng.api.networking.energy.IPassiveEnergyGenerator;
 import appeng.core.AEConfig;
 
 public class ResonancePowerSource implements IPassiveEnergyGenerator {
-    public static final double RATE_MULTIPLIER = 2;
-
+    private final double rateMultiplier;
     private final Runnable onChanged;
     private boolean suppressed;
 
 
-    public ResonancePowerSource(Runnable onChanged) {
+    public ResonancePowerSource(double rateMultiplier, Runnable onChanged) {
+        this.rateMultiplier = rateMultiplier;
         this.onChanged = onChanged;
     }
 
     @Override
     public double getRate() {
-        return AEConfig.instance().getCrystalResonanceGeneratorRate() * RATE_MULTIPLIER;
+        return AEConfig.instance().getCrystalResonanceGeneratorRate() * rateMultiplier;
     }
 
     @Override

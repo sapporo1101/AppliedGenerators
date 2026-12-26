@@ -105,6 +105,28 @@ public class AGRecipeProvider extends RecipeProvider {
                 .define('I', Items.IRON_INGOT)
                 .unlockedBy(HAS_ITEM, has(AGTags.IGNIX_BLOCK))
                 .save(this.output, AppliedGenerators.stringId("crafting/advanced_resonance_generator"));
+        // Crystal Resonance Generator (Part <-> Block)
+        ShapelessRecipeBuilder
+                .shapeless(this.items, RecipeCategory.MISC, AGSingletons.CRYSTAL_RESONANCE_GENERATOR_PART)
+                .requires(AEBlocks.CRYSTAL_RESONANCE_GENERATOR)
+                .unlockedBy(HAS_ITEM, has(AEBlocks.CRYSTAL_RESONANCE_GENERATOR))
+                .save(this.output, AppliedGenerators.stringId("crafting/crystal_resonance_generator_part"));
+        ShapelessRecipeBuilder
+                .shapeless(this.items, RecipeCategory.MISC, AEBlocks.CRYSTAL_RESONANCE_GENERATOR)
+                .requires(AGSingletons.CRYSTAL_RESONANCE_GENERATOR_PART)
+                .unlockedBy(HAS_ITEM, has(AGSingletons.CRYSTAL_RESONANCE_GENERATOR_PART))
+                .save(this.output, AppliedGenerators.stringId("crafting/crystal_resonance_generator_alt"));
+        // Advanced Resonance Generator (Part <-> Block)
+        ShapelessRecipeBuilder
+                .shapeless(this.items, RecipeCategory.MISC, AGSingletons.ADVANCED_RESONANCE_GENERATOR_PART)
+                .requires(AGSingletons.ADVANCED_RESONANCE_GENERATOR)
+                .unlockedBy(HAS_ITEM, has(AGSingletons.ADVANCED_RESONANCE_GENERATOR))
+                .save(this.output, AppliedGenerators.stringId("crafting/advanced_resonance_generator_part"));
+        ShapelessRecipeBuilder
+                .shapeless(this.items, RecipeCategory.MISC, AGSingletons.ADVANCED_RESONANCE_GENERATOR)
+                .requires(AGSingletons.ADVANCED_RESONANCE_GENERATOR_PART)
+                .unlockedBy(HAS_ITEM, has(AGSingletons.ADVANCED_RESONANCE_GENERATOR_PART))
+                .save(this.output, AppliedGenerators.stringId("crafting/advanced_resonance_generator_alt"));
         // Flux Cell
         ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, AGSingletons.FLUX_CELL)
                 .pattern("RDR")
@@ -849,7 +871,7 @@ public class AGRecipeProvider extends RecipeProvider {
         // Advanced Resonance Generator
         GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.ADVANCED_RESONANCE_GENERATOR, 1, 10000, this.items, this.fluids)
                 .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 1)
-                .input(AEBlocks.CRYSTAL_RESONANCE_GENERATOR, 1)
+                .input(AGTags.CRYSTAL_RESONANCE_GENERATOR, 1)
                 .input(AGSingletons.IGNIX_CRYSTAL, 1)
                 .input(Items.AMETHYST_SHARD, 2)
                 .save(this.output, AppliedGenerators.id("synthesizer/advanced_resonance_generator"));

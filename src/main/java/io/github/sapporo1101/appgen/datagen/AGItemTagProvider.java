@@ -1,6 +1,7 @@
 package io.github.sapporo1101.appgen.datagen;
 
 import appeng.core.ConventionTags;
+import appeng.core.definitions.AEBlocks;
 import io.github.sapporo1101.appgen.AppliedGenerators;
 import io.github.sapporo1101.appgen.common.AGSingletons;
 import io.github.sapporo1101.appgen.util.AGTags;
@@ -45,6 +46,12 @@ public class AGItemTagProvider extends ItemTagsProvider {
         tag(AGTags.GENERATORS)
                 .addTag(AGTags.SINGULARITY_GENERATORS)
                 .addTag(AGTags.FLUX_GENERATORS);
+        tag(AGTags.CRYSTAL_RESONANCE_GENERATOR)
+                .add(AEBlocks.CRYSTAL_RESONANCE_GENERATOR.asItem())
+                .add(AGSingletons.CRYSTAL_RESONANCE_GENERATOR_PART.get());
+        tag(AGTags.ADVANCED_RESONANCE_GENERATOR)
+                .add(AGSingletons.ADVANCED_RESONANCE_GENERATOR.asItem())
+                .add(AGSingletons.ADVANCED_RESONANCE_GENERATOR_PART.get());
         tag(AGTags.EMBER_DUST)
                 .add(AGSingletons.EMBER_DUST.get());
         tag(AGTags.IGNIX_DUST)

@@ -59,6 +59,8 @@
     "item.appgen.generating_component_64m": "64M ME产能组件",
     "item.appgen.generating_component_256m": "256M ME产能组件",
     "item.appgen.stack_smelting_card": "批量烧炼卡",
+    "item.appgen.crystal_resonance_generator_part": "水晶谐振发电机",
+    "item.appgen.advanced_resonance_generator_part": "高级谐振发电机",
     "gui.appgen.flux_cell": "FE单元",
     "gui.appgen.pattern_buffer": "样板缓存器",
     "gui.appgen.pattern_buffer.clear.title.slot": "删除: 此槽位",

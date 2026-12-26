@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "ae2:model",
+    "model": "appgen:part/advanced_resonance_generator"
+  }
+}

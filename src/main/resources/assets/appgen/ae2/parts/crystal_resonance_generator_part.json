@@ -1,0 +1,6 @@
+{
+  "model": {
+    "type": "ae2:model",
+    "model": "appgen:part/crystal_resonance_generator"
+  }
+}

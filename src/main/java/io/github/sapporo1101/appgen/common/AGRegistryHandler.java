@@ -3,6 +3,7 @@ package io.github.sapporo1101.appgen.common;
 import appeng.api.AECapabilities;
 import appeng.api.implementations.blockentities.ICraftingMachine;
 import appeng.api.implementations.items.IAEItemPowerStorage;
+import appeng.api.integrations.igtooltip.PartTooltips;
 import appeng.api.networking.IInWorldGridNodeHost;
 import appeng.api.parts.IPart;
 import appeng.api.parts.IPartItem;
@@ -15,6 +16,7 @@ import appeng.blockentity.ClientTickingBlockEntity;
 import appeng.blockentity.ServerTickingBlockEntity;
 import appeng.blockentity.powersink.AEBasePoweredBlockEntity;
 import appeng.core.definitions.AEItems;
+import appeng.core.localization.InGameTooltip;
 import appeng.items.AEBaseItem;
 import appeng.items.parts.PartItem;
 import appeng.items.tools.powered.powersink.PoweredItemCapabilities;
@@ -24,9 +26,11 @@ import io.github.sapporo1101.appgen.AppliedGenerators;
 import io.github.sapporo1101.appgen.common.blockentities.FluxCellBaseBlockEntity;
 import io.github.sapporo1101.appgen.common.blockentities.GenesisSynthesizerBlockEntity;
 import io.github.sapporo1101.appgen.common.blockentities.PatternBufferBlockEntity;
+import io.github.sapporo1101.appgen.common.parts.ResonanceGeneratorPart;
 import io.github.sapporo1101.appgen.menu.*;
 import io.github.sapporo1101.appgen.recipe.GenesisSynthesizerRecipe;
 import io.github.sapporo1101.appgen.recipe.GenesisSynthesizerRecipeSerializer;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -177,6 +181,7 @@ public class AGRegistryHandler extends RegistryHandler {
             }
         }
         this.registerAEUpgrade();
+        this.registerPartTooltips();
     }
 
     public void registerAEUpgrade() {
@@ -229,5 +234,14 @@ public class AGRegistryHandler extends RegistryHandler {
 
     public interface TileFactory<T extends BlockEntity> {
         T create(BlockEntityType<@NotNull T> type, BlockPos worldPosition, BlockState blockState);
+    }
+
+    @SuppressWarnings("UnstableApiUsage")
+    private void registerPartTooltips() {
+        PartTooltips.addBody(ResonanceGeneratorPart.class, (part, _, tooltip) -> {
+            if (part.isSuppressed()) {
+                tooltip.addLine(InGameTooltip.Suppressed.text().withStyle(ChatFormatting.RED));
+            }
+        });
     }
 }

@@ -1,12 +1,14 @@
 package io.github.sapporo1101.appgen.common;
 
 import appeng.blockentity.networking.CrystalResonanceGeneratorBlockEntity;
+import appeng.items.parts.PartItem;
 import com.glodblock.github.glodium.registry.defer.DeferredDataComponentType;
 import io.github.sapporo1101.appgen.common.blockentities.*;
 import io.github.sapporo1101.appgen.common.blocks.*;
 import io.github.sapporo1101.appgen.common.blocks.networking.FluxCellBlockItem;
 import io.github.sapporo1101.appgen.common.items.CommonItem;
 import io.github.sapporo1101.appgen.common.items.StackSmeltingCardItem;
+import io.github.sapporo1101.appgen.common.parts.ResonanceGeneratorPart;
 import io.github.sapporo1101.appgen.menu.helper.DirectionSet;
 import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -77,6 +79,9 @@ public class AGSingletons {
     public static DeferredItem<@NotNull CommonItem> COMPONENT_256M;
     public static DeferredItem<@NotNull StackSmeltingCardItem> STACK_SMELTING_CARD;
 
+    public static DeferredItem<@NotNull PartItem<ResonanceGeneratorPart.Crystal>> CRYSTAL_RESONANCE_GENERATOR_PART;
+    public static DeferredItem<@NotNull PartItem<ResonanceGeneratorPart.Advanced>> ADVANCED_RESONANCE_GENERATOR_PART;
+
     public static DeferredDataComponentType<DirectionSet> DIRECTION_SET;
 
     public static void init(AGRegistryHandler regHandler) {
@@ -140,6 +145,9 @@ public class AGSingletons {
         COMPONENT_64M = regHandler.item("generating_component_64m", CommonItem::new);
         COMPONENT_256M = regHandler.item("generating_component_256m", CommonItem::new);
         STACK_SMELTING_CARD = regHandler.item("stack_smelting_card", StackSmeltingCardItem::new);
+
+        CRYSTAL_RESONANCE_GENERATOR_PART = regHandler.item("crystal_resonance_generator_part", ResonanceGeneratorPart.Crystal.class, ResonanceGeneratorPart.Crystal::new);
+        ADVANCED_RESONANCE_GENERATOR_PART = regHandler.item("advanced_resonance_generator_part", ResonanceGeneratorPart.Advanced.class, ResonanceGeneratorPart.Advanced::new);
 
         DIRECTION_SET = regHandler.comp("direction_set", DirectionSet.CODEC, DirectionSet.STREAM_CODEC);
     }

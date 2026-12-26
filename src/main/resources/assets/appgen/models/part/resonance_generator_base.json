@@ -1,0 +1,42 @@
+{
+  "textures": {"back": "ae2:part/monitor_back_no_status"},
+  "elements": [
+    {
+      "name": "face",
+      "from": [4, 4, 0],
+      "to": [12, 12, 1],
+      "faces": {
+        "north": { "uv": [0, 0, 4, 4], "texture": "#front" },
+        "east": { "uv": [0, 0, 0.5, 4], "texture": "#front" },
+        "south": { "uv": [4, 0, 0, 4], "texture": "#front" },
+        "west": { "uv": [3.5, 0, 4, 4], "texture": "#front" },
+        "up": { "uv": [4, 0, 0, 0.5], "texture": "#front" },
+        "down": { "uv": [4, 3.5, 0, 4], "texture": "#front" }
+      }
+    },
+    {
+      "name": "winding",
+      "from": [5, 5, 1],
+      "to": [11, 11, 4],
+      "faces": {
+        "east": { "uv": [6, 0, 4.5, 3], "texture": "#front" },
+        "west": { "uv": [4.5, 0, 6, 3], "texture": "#front" },
+        "up": { "uv": [0, 4.5, 3, 6], "texture": "#front" },
+        "down": { "uv": [0, 4.5, 3, 6], "texture": "#front" }
+      }
+    },
+    {
+      "name": "rear",
+      "from": [4, 4, 4],
+      "to": [12, 12, 5],
+      "faces": {
+        "north": { "uv": [12, 4, 4, 12], "texture": "#back" },
+        "east": { "uv": [11, 4, 12, 12], "texture": "#back" },
+        "south": { "uv": [4, 4, 12, 12], "texture": "#back" },
+        "west": { "uv": [4, 4, 5, 12], "texture": "#back" },
+        "up": { "uv": [4, 4, 12, 5], "texture": "#back" },
+        "down": { "uv": [4, 11, 12, 12], "texture": "#back" }
+      }
+    }
+  ]
+}
