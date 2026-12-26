@@ -11,7 +11,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.level.block.state.BlockState;
 
 public class AdvancedResonanceGeneratorBlockEntity extends CrystalResonanceGeneratorBlockEntity {
-    private final ResonancePowerSource powerSource = new ResonancePowerSource(this::markForUpdate);
+    private final ResonancePowerSource powerSource = new ResonancePowerSource(2, this::markForUpdate);
 
     public AdvancedResonanceGeneratorBlockEntity(BlockPos pos, BlockState state) {
         super(GlodUtil.getTileType(CrystalResonanceGeneratorBlockEntity.class, AdvancedResonanceGeneratorBlockEntity::new, AGSingletons.ADVANCED_RESONANCE_GENERATOR), pos, state);

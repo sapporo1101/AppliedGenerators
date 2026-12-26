@@ -1,7 +1,9 @@
 package io.github.sapporo1101.appgen.common;
 
+import appeng.api.parts.PartModels;
 import appeng.blockentity.networking.CrystalResonanceGeneratorBlockEntity;
 import appeng.items.materials.MaterialItem;
+import appeng.items.parts.PartItem;
 import com.glodblock.github.glodium.util.GlodCodecs;
 import com.glodblock.github.glodium.util.GlodUtil;
 import io.github.sapporo1101.appgen.common.blockentities.*;
@@ -9,6 +11,7 @@ import io.github.sapporo1101.appgen.common.blocks.*;
 import io.github.sapporo1101.appgen.common.blocks.networking.FluxCellBlockItem;
 import io.github.sapporo1101.appgen.common.items.CommonItem;
 import io.github.sapporo1101.appgen.common.items.StackSmeltingCardItem;
+import io.github.sapporo1101.appgen.common.parts.ResonanceGeneratorPart;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.Item;
@@ -78,6 +81,9 @@ public class AGSingletons {
     public static CommonItem COMPONENT_256M;
     public static StackSmeltingCardItem STACK_SMELTING_CARD;
 
+    public static PartItem<ResonanceGeneratorPart.Crystal> CRYSTAL_RESONANCE_GENERATOR_PART;
+    public static PartItem<ResonanceGeneratorPart.Advanced> ADVANCED_RESONANCE_GENERATOR_PART;
+
     public static DataComponentType<CompoundTag> EXTRA_SETTING;
 
     public static void init(AGRegistryHandler regHandler) {
@@ -142,6 +148,11 @@ public class AGSingletons {
         COMPONENT_256M = new CommonItem();
         STACK_SMELTING_CARD = new StackSmeltingCardItem();
 
+        PartModels.registerModels(ResonanceGeneratorPart.Crystal.MODEL.getModels());
+        PartModels.registerModels(ResonanceGeneratorPart.Advanced.MODEL.getModels());
+        CRYSTAL_RESONANCE_GENERATOR_PART = new PartItem<>(new Item.Properties(), ResonanceGeneratorPart.Crystal.class, ResonanceGeneratorPart.Crystal::new);
+        ADVANCED_RESONANCE_GENERATOR_PART = new PartItem<>(new Item.Properties(), ResonanceGeneratorPart.Advanced.class, ResonanceGeneratorPart.Advanced::new);
+
         EXTRA_SETTING = GlodUtil.getComponentType(CompoundTag.CODEC, GlodCodecs.NBT_STREAM_CODEC);
 
         regHandler.block("flux_cell", FLUX_CELL, FluxCellBlockEntity.Standard.class, FluxCellBlockEntity.Standard::new, b -> new FluxCellBlockItem(b, new Item.Properties()));
@@ -204,6 +215,9 @@ public class AGSingletons {
         regHandler.item("generating_component_64m", COMPONENT_64M);
         regHandler.item("generating_component_256m", COMPONENT_256M);
         regHandler.item("stack_smelting_card", STACK_SMELTING_CARD);
+
+        regHandler.item("crystal_resonance_generator_part", CRYSTAL_RESONANCE_GENERATOR_PART);
+        regHandler.item("advanced_resonance_generator_part", ADVANCED_RESONANCE_GENERATOR_PART);
 
         regHandler.comp("extra_setting", EXTRA_SETTING);
     }

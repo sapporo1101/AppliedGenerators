@@ -3,6 +3,7 @@ package io.github.sapporo1101.appgen.common;
 import appeng.api.AECapabilities;
 import appeng.api.implementations.blockentities.ICraftingMachine;
 import appeng.api.implementations.items.IAEItemPowerStorage;
+import appeng.api.integrations.igtooltip.PartTooltips;
 import appeng.api.networking.IInWorldGridNodeHost;
 import appeng.api.upgrades.Upgrades;
 import appeng.block.AEBaseBlockItem;
@@ -13,6 +14,7 @@ import appeng.blockentity.ClientTickingBlockEntity;
 import appeng.blockentity.ServerTickingBlockEntity;
 import appeng.blockentity.powersink.AEBasePoweredBlockEntity;
 import appeng.core.definitions.AEItems;
+import appeng.core.localization.InGameTooltip;
 import appeng.items.AEBaseItem;
 import appeng.items.tools.powered.powersink.PoweredItemCapabilities;
 import com.glodblock.github.glodium.registry.RegistryHandler;
@@ -21,9 +23,11 @@ import io.github.sapporo1101.appgen.AppliedGenerators;
 import io.github.sapporo1101.appgen.common.blockentities.FluxCellBaseBlockEntity;
 import io.github.sapporo1101.appgen.common.blockentities.GenesisSynthesizerBlockEntity;
 import io.github.sapporo1101.appgen.common.blockentities.PatternBufferBlockEntity;
+import io.github.sapporo1101.appgen.common.parts.ResonanceGeneratorPart;
 import io.github.sapporo1101.appgen.menu.*;
 import io.github.sapporo1101.appgen.recipe.GenesisSynthesizerRecipe;
 import io.github.sapporo1101.appgen.recipe.GenesisSynthesizerRecipeSerializer;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -141,6 +145,7 @@ public class AGRegistryHandler extends RegistryHandler {
             }
         }
         this.registerAEUpgrade();
+        this.registerPartTooltips();
     }
 
     public void registerAEUpgrade() {
@@ -189,5 +194,14 @@ public class AGRegistryHandler extends RegistryHandler {
         Upgrades.add(AEItems.REDSTONE_CARD, AGSingletons.FLUX_GENERATOR_256M, 1, "upgrade.appgen.flux_generator");
         Upgrades.add(AEItems.SPEED_CARD, AGSingletons.SMELTER, 4);
         Upgrades.add(AGSingletons.STACK_SMELTING_CARD, AGSingletons.SMELTER, 1);
+    }
+
+    @SuppressWarnings("UnstableApiUsage")
+    private void registerPartTooltips() {
+        PartTooltips.addBody(ResonanceGeneratorPart.class, (part, context, tooltip) -> {
+            if (part.isSuppressed()) {
+                tooltip.addLine(InGameTooltip.Suppressed.text().withStyle(ChatFormatting.RED));
+            }
+        });
     }
 }

@@ -11,6 +11,8 @@ public class AGTags {
     public static final TagKey<Item> GENERATORS = TagKey.create(Registries.ITEM, AppliedGenerators.id("generators"));
     public static final TagKey<Item> SINGULARITY_GENERATORS = TagKey.create(Registries.ITEM, AppliedGenerators.id("generators/singularity"));
     public static final TagKey<Item> FLUX_GENERATORS = TagKey.create(Registries.ITEM, AppliedGenerators.id("generators/flux"));
+    public static final TagKey<Item> CRYSTAL_RESONANCE_GENERATOR = TagKey.create(Registries.ITEM, AppliedGenerators.id("crystal_resonance_generator"));
+    public static final TagKey<Item> ADVANCED_RESONANCE_GENERATOR = TagKey.create(Registries.ITEM, AppliedGenerators.id("advanced_resonance_generator"));
     public static final TagKey<Item> EMBER_DUST = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "dusts/ember"));
     public static final TagKey<Item> GOLD_DUST = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "dusts/gold"));
     public static final TagKey<Item> COPPER_DUST = TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("c", "dusts/copper"));

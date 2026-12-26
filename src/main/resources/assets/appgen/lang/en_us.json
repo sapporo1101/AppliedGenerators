@@ -59,6 +59,8 @@
     "item.appgen.generating_component_64m": "64M ME Energy Generating Component",
     "item.appgen.generating_component_256m": "256M ME Energy Generating Component",
     "item.appgen.stack_smelting_card": "Stack Smelting Card",
+    "item.appgen.crystal_resonance_generator_part": "Crystal Resonance Generator",
+    "item.appgen.advanced_resonance_generator_part": "Advanced Resonance Generator",
     "gui.appgen.flux_cell": "Flux Cell",
     "gui.appgen.pattern_buffer": "Pattern Buffer",
     "gui.appgen.pattern_buffer.clear.title.slot": "Delete: This Slot",
