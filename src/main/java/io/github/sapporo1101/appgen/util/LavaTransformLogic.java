@@ -35,21 +35,17 @@ public final class LavaTransformLogic {
         var z = entity.getZ();
         var level = entity.level();
 
-        var items = level.getEntities(null, new AABB(x - 1, y - 1, z - 1, x + 1, y + 1, z + 1)).stream()
+        var stacks = level.getEntities(null, new AABB(x - 1, y - 1, z - 1, x + 1, y + 1, z + 1)).stream()
                 .filter(e -> e instanceof ItemEntity && !e.isRemoved())
-                .map(e -> ((ItemEntity) e).getItem().getItem())
+                .map(e -> ((ItemEntity) e).getItem())
                 .toList();
 
         for (var recipe : RecipeAccess.byType(level, AERecipeTypes.TRANSFORM)) {
-            if (recipe.value().circumstance.isFluidTag(FluidTags.LAVA)) {
-                return recipe.value().ingredients().stream().noneMatch(ingredient -> {
-                    for (var stack : ingredient.getValues()) {
-                        if (items.contains(stack.value())) return false;
-                    }
+            if (!recipe.value().circumstance.isFluidTag(FluidTags.LAVA)) continue;
 
-                    return true;
-                });
-            }
+            var allPresent = recipe.value().ingredients().stream()
+                    .allMatch(ingredient -> stacks.stream().anyMatch(ingredient));
+            if (allPresent) return true;
         }
 
         return false;

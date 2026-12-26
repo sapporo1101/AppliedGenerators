@@ -18,6 +18,10 @@ public class AGTags {
     public static final TagKey<Item> NETHERITE_DUST = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "dusts/netherite"));
     public static final TagKey<Item> EMBER_BLOCK = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "storage_blocks/ember"));
     public static final TagKey<Item> EMBER_CRYSTAL = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "gems/ember"));
+    public static final TagKey<Item> IGNIX_BLOCK = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "storage_blocks/ignix"));
+    public static final TagKey<Item> IGNIX_CRYSTAL = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "gems/ignix"));
+    public static final TagKey<Item> IGNIX_DUST = TagKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath("c", "dusts/ignix"));
 
     public static final TagKey<Block> EMBER_BLOCK_BLOCK = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "storage_blocks/ember"));
+    public static final TagKey<Block> IGNIX_BLOCK_BLOCK = TagKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath("c", "storage_blocks/ignix"));
 }

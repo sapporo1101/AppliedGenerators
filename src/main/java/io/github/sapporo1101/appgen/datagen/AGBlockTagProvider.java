@@ -27,8 +27,11 @@ public class AGBlockTagProvider extends BlockTagsProvider {
         }
         tag(AGTags.EMBER_BLOCK_BLOCK)
                 .add(AGSingletons.EMBER_BLOCK.get());
+        tag(AGTags.IGNIX_BLOCK_BLOCK)
+                .add(AGSingletons.IGNIX_BLOCK.get());
         tag(Tags.Blocks.STORAGE_BLOCKS)
-                .addTag(AGTags.EMBER_BLOCK_BLOCK);
+                .addTag(AGTags.EMBER_BLOCK_BLOCK)
+                .addTag(AGTags.IGNIX_BLOCK_BLOCK);
         tag(ConventionTags.BUDDING_BLOCKS_BLOCKS)
                 .add(AGSingletons.BUDDING_EMBER_DAMAGED.get())
                 .add(AGSingletons.BUDDING_EMBER_CHIPPED.get())
