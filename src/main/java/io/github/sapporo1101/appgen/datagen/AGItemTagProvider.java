@@ -45,7 +45,8 @@ public class AGItemTagProvider extends ItemTagsProvider {
                 .add(AGSingletons.FLUX_GENERATOR_256M.asItem());
         tag(AGTags.GENERATORS)
                 .addTag(AGTags.SINGULARITY_GENERATORS)
-                .addTag(AGTags.FLUX_GENERATORS);
+                .addTag(AGTags.FLUX_GENERATORS)
+                .add(AGSingletons.SPATIAL_COLLAPSE_GENERATOR.asItem());
         tag(AGTags.CRYSTAL_RESONANCE_GENERATOR)
                 .add(AEBlocks.CRYSTAL_RESONANCE_GENERATOR.asItem())
                 .add(AGSingletons.CRYSTAL_RESONANCE_GENERATOR_PART.get());

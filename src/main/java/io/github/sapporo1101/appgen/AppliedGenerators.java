@@ -38,6 +38,7 @@ public class AppliedGenerators {
         });
         if (FMLEnvironment.getDist().isClient()) {
             bus.register(ClientRegistryHandler.INSTANCE);
+            NeoForge.EVENT_BUS.addListener(ClientRegistryHandler.INSTANCE::onItemTooltip);
         }
 
         bus.addListener(this::commonSetup);

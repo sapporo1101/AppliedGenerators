@@ -7,6 +7,7 @@ import io.github.sapporo1101.appgen.common.blockentities.*;
 import io.github.sapporo1101.appgen.common.blocks.*;
 import io.github.sapporo1101.appgen.common.blocks.networking.FluxCellBlockItem;
 import io.github.sapporo1101.appgen.common.items.CommonItem;
+import io.github.sapporo1101.appgen.common.items.SpatialCollapseCellItem;
 import io.github.sapporo1101.appgen.common.items.StackSmeltingCardItem;
 import io.github.sapporo1101.appgen.common.parts.ResonanceGeneratorPart;
 import io.github.sapporo1101.appgen.menu.helper.DirectionSet;
@@ -55,6 +56,10 @@ public class AGSingletons {
     public static DeferredBlock<@NotNull Block> IGNIX_BLOCK;
     public static DeferredBlock<@NotNull SmelterBlock> SMELTER;
     public static DeferredBlock<@NotNull AdvancedResonanceGeneratorBlock> ADVANCED_RESONANCE_GENERATOR;
+    public static DeferredBlock<DegenerateCoreBlock.@NotNull Electron> ELECTRON_DEGENERATE_CORE;
+    public static DeferredBlock<DegenerateCoreBlock.@NotNull Neutron> NEUTRON_DEGENERATE_CORE;
+    public static DeferredBlock<DegenerateCoreBlock.@NotNull Quark> QUARK_DEGENERATE_CORE;
+    public static DeferredBlock<@NotNull SpatialCollapseGeneratorBlock> SPATIAL_COLLAPSE_GENERATOR;
 
     public static DeferredItem<@NotNull CommonItem> EMBER_CRYSTAL;
     public static DeferredItem<@NotNull CommonItem> EMBER_CRYSTAL_CHARGED;
@@ -78,6 +83,13 @@ public class AGSingletons {
     public static DeferredItem<@NotNull CommonItem> COMPONENT_64M;
     public static DeferredItem<@NotNull CommonItem> COMPONENT_256M;
     public static DeferredItem<@NotNull StackSmeltingCardItem> STACK_SMELTING_CARD;
+    public static DeferredItem<@NotNull CommonItem> SPATIAL_COLLAPSE_CELL_HOUSING;
+    public static DeferredItem<@NotNull CommonItem> SPATIAL_COLLAPSE_COMPONENT_1;
+    public static DeferredItem<@NotNull CommonItem> SPATIAL_COLLAPSE_COMPONENT_2;
+    public static DeferredItem<@NotNull CommonItem> SPATIAL_COLLAPSE_COMPONENT_4;
+    public static DeferredItem<SpatialCollapseCellItem.@NotNull One> SPATIAL_COLLAPSE_CELL_1;
+    public static DeferredItem<SpatialCollapseCellItem.@NotNull Two> SPATIAL_COLLAPSE_CELL_2;
+    public static DeferredItem<SpatialCollapseCellItem.@NotNull Four> SPATIAL_COLLAPSE_CELL_4;
 
     public static DeferredItem<@NotNull PartItem<ResonanceGeneratorPart.Crystal>> CRYSTAL_RESONANCE_GENERATOR_PART;
     public static DeferredItem<@NotNull PartItem<ResonanceGeneratorPart.Advanced>> ADVANCED_RESONANCE_GENERATOR_PART;
@@ -122,6 +134,10 @@ public class AGSingletons {
         IGNIX_BLOCK = regHandler.block("ignix_block", (props) -> new Block(stoneProps(props).strength(3, 8).requiresCorrectToolForDrops()));
         SMELTER = regHandler.block("smelter", SmelterBlock::new, SmelterBlockEntity.class, SmelterBlockEntity::new);
         ADVANCED_RESONANCE_GENERATOR = regHandler.block("advanced_resonance_generator", AdvancedResonanceGeneratorBlock::new, CrystalResonanceGeneratorBlockEntity.class, AdvancedResonanceGeneratorBlockEntity::new);
+        ELECTRON_DEGENERATE_CORE = regHandler.block("electron_degenerate_core", DegenerateCoreBlock.Electron::new);
+        NEUTRON_DEGENERATE_CORE = regHandler.block("neutron_degenerate_core", DegenerateCoreBlock.Neutron::new);
+        QUARK_DEGENERATE_CORE = regHandler.block("quark_degenerate_core", DegenerateCoreBlock.Quark::new);
+        SPATIAL_COLLAPSE_GENERATOR = regHandler.block("spatial_collapse_generator", SpatialCollapseGeneratorBlock::new, SpatialCollapseGeneratorBlockEntity.class, SpatialCollapseGeneratorBlockEntity::new);
 
         EMBER_CRYSTAL = regHandler.item("ember_crystal", CommonItem::new);
         EMBER_CRYSTAL_CHARGED = regHandler.item("ember_crystal_charged", CommonItem::new);
@@ -145,6 +161,13 @@ public class AGSingletons {
         COMPONENT_64M = regHandler.item("generating_component_64m", CommonItem::new);
         COMPONENT_256M = regHandler.item("generating_component_256m", CommonItem::new);
         STACK_SMELTING_CARD = regHandler.item("stack_smelting_card", StackSmeltingCardItem::new);
+        SPATIAL_COLLAPSE_CELL_HOUSING = regHandler.item("spatial_collapse_cell_housing", CommonItem::new);
+        SPATIAL_COLLAPSE_COMPONENT_1 = regHandler.item("spatial_collapse_component_1", CommonItem::new);
+        SPATIAL_COLLAPSE_COMPONENT_2 = regHandler.item("spatial_collapse_component_2", CommonItem::new);
+        SPATIAL_COLLAPSE_COMPONENT_4 = regHandler.item("spatial_collapse_component_4", CommonItem::new);
+        SPATIAL_COLLAPSE_CELL_1 = regHandler.item("spatial_collapse_cell_1", SpatialCollapseCellItem.One::new);
+        SPATIAL_COLLAPSE_CELL_2 = regHandler.item("spatial_collapse_cell_2", SpatialCollapseCellItem.Two::new);
+        SPATIAL_COLLAPSE_CELL_4 = regHandler.item("spatial_collapse_cell_4", SpatialCollapseCellItem.Four::new);
 
         CRYSTAL_RESONANCE_GENERATOR_PART = regHandler.item("crystal_resonance_generator_part", ResonanceGeneratorPart.Crystal.class, ResonanceGeneratorPart.Crystal::new);
         ADVANCED_RESONANCE_GENERATOR_PART = regHandler.item("advanced_resonance_generator_part", ResonanceGeneratorPart.Advanced.class, ResonanceGeneratorPart.Advanced::new);

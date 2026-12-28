@@ -1,0 +1,7 @@
+{
+    "variants": {
+        "": {
+            "model": "appgen:block/quark_degenerate_core"
+        }
+    }
+}

@@ -1,0 +1,67 @@
+{
+    "$schema": "schema_appgen.json",
+    "includes": ["common/common.json", "common/player_inventory.json", "common/toolbox.json"],
+    "background": {
+        "texture": "guis/spatial_collapse_generator.png",
+        "srcRect": [0, 0, 176, 172]
+    },
+    "slots": {
+        "MACHINE_INPUT": {
+            "left": 44,
+            "top": 34
+        },
+        "MACHINE_OUTPUT": {
+            "left": 107,
+            "top": 34
+        }
+    },
+    "text": {
+        "dialog_title": {
+            "text": {
+                "translate": "gui.appgen.spatial_collapse_generator"
+            },
+            "position": {
+                "left": 8,
+                "top": 6
+            }
+        },
+        "remaining_time": {
+            "position": {
+                "left": 83,
+                "top": 25
+            },
+            "align": "CENTER"
+        },
+        "generation_rate": {
+            "position": {
+                "left": 83,
+                "top": 58
+            },
+            "align": "CENTER"
+        }
+    },
+    "images": {
+        "progressBar": {
+            "texture": "guis/spatial_collapse_generator.png",
+            "srcRect": [176, 0, 6, 18]
+        },
+        "burnArrow": {
+            "texture": "guis/spatial_collapse_generator.png",
+            "srcRect": [176, 20, 30, 16]
+        },
+        "releaseArrow": {
+            "texture": "guis/spatial_collapse_generator.png",
+            "srcRect": [176, 36, 30, 16]
+        }
+    },
+    "widgets": {
+        "progressBar": {
+            "left": 131,
+            "top": 33
+        },
+        "releaseTooltip": {
+            "left": 68,
+            "top": 34
+        }
+    }
+}

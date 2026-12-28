@@ -6,6 +6,7 @@ import appeng.core.ConventionTags;
 import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.definitions.AEParts;
+import appeng.recipes.game.StorageCellDisassemblyRecipe;
 import appeng.recipes.handlers.ChargerRecipeBuilder;
 import appeng.recipes.handlers.InscriberProcessType;
 import appeng.recipes.handlers.InscriberRecipeBuilder;
@@ -25,6 +26,7 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStackTemplate;
@@ -37,6 +39,7 @@ import net.minecraft.world.level.material.Fluids;
 import net.pedroksl.advanced_ae.recipes.ReactionChamberRecipeBuilder;
 import org.jetbrains.annotations.NotNull;
 
+import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 public class AGRecipeProvider extends RecipeProvider {
@@ -518,6 +521,79 @@ public class AGRecipeProvider extends RecipeProvider {
                 .define('F', Blocks.FURNACE)
                 .unlockedBy(HAS_ITEM, has(Blocks.FURNACE))
                 .save(this.output, AppliedGenerators.stringId("crafting/smelter"));
+        // Spatial Collapse Generator
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, AGSingletons.SPATIAL_COLLAPSE_GENERATOR)
+                .pattern("IEI")
+                .pattern("GPG")
+                .pattern("IOI")
+                .define('I', Items.IRON_INGOT)
+                .define('E', AGSingletons.ELECTRON_DEGENERATE_CORE)
+                .define('G', AGSingletons.COMPONENT_64K)
+                .define('P', AEBlocks.SPATIAL_IO_PORT)
+                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
+                .unlockedBy(HAS_ITEM, has(AGSingletons.ELECTRON_DEGENERATE_CORE))
+                .save(this.output, AppliedGenerators.stringId("crafting/spatial_collapse_generator"));
+        // Spatial Collapse Cell Housing
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, AGSingletons.SPATIAL_COLLAPSE_CELL_HOUSING)
+                .pattern("GSG")
+                .pattern("S S")
+                .pattern("NNN")
+                .define('G', AEBlocks.QUARTZ_GLASS)
+                .define('S', AEItems.SINGULARITY)
+                .define('N', Items.NETHERITE_INGOT)
+                .unlockedBy(HAS_ITEM, has(AEItems.SINGULARITY))
+                .save(this.output, AppliedGenerators.stringId("crafting/spatial_collapse_cell_housing"));
+        // 1³ Spatial Collapse Cell
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, AGSingletons.SPATIAL_COLLAPSE_CELL_1)
+                .pattern("GSG")
+                .pattern("SCS")
+                .pattern("NNN")
+                .define('G', AEBlocks.QUARTZ_GLASS)
+                .define('S', AEItems.SINGULARITY)
+                .define('C', AGSingletons.SPATIAL_COLLAPSE_COMPONENT_1)
+                .define('N', Items.NETHERITE_INGOT)
+                .unlockedBy(HAS_ITEM, has(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_1))
+                .save(this.output, AppliedGenerators.stringId("crafting/spatial_collapse_cell_1"));
+        ShapelessRecipeBuilder
+                .shapeless(this.items, RecipeCategory.MISC, AGSingletons.SPATIAL_COLLAPSE_CELL_1)
+                .requires(AGSingletons.SPATIAL_COLLAPSE_CELL_HOUSING)
+                .requires(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_1)
+                .unlockedBy(HAS_ITEM, has(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_1))
+                .save(this.output, AppliedGenerators.stringId("crafting/spatial_collapse_cell_1_storage"));
+        // 2³ Spatial Collapse Cell
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, AGSingletons.SPATIAL_COLLAPSE_CELL_2)
+                .pattern("GSG")
+                .pattern("SCS")
+                .pattern("NNN")
+                .define('G', AEBlocks.QUARTZ_GLASS)
+                .define('S', AEItems.SINGULARITY)
+                .define('C', AGSingletons.SPATIAL_COLLAPSE_COMPONENT_2)
+                .define('N', Items.NETHERITE_INGOT)
+                .unlockedBy(HAS_ITEM, has(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_2))
+                .save(this.output, AppliedGenerators.stringId("crafting/spatial_collapse_cell_2"));
+        ShapelessRecipeBuilder
+                .shapeless(this.items, RecipeCategory.MISC, AGSingletons.SPATIAL_COLLAPSE_CELL_2)
+                .requires(AGSingletons.SPATIAL_COLLAPSE_CELL_HOUSING)
+                .requires(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_2)
+                .unlockedBy(HAS_ITEM, has(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_2))
+                .save(this.output, AppliedGenerators.stringId("crafting/spatial_collapse_cell_2_storage"));
+        // 4³ Spatial Collapse Cell
+        ShapedRecipeBuilder.shaped(this.items, RecipeCategory.MISC, AGSingletons.SPATIAL_COLLAPSE_CELL_4)
+                .pattern("GSG")
+                .pattern("SCS")
+                .pattern("NNN")
+                .define('G', AEBlocks.QUARTZ_GLASS)
+                .define('S', AEItems.SINGULARITY)
+                .define('C', AGSingletons.SPATIAL_COLLAPSE_COMPONENT_4)
+                .define('N', Items.NETHERITE_INGOT)
+                .unlockedBy(HAS_ITEM, has(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_4))
+                .save(this.output, AppliedGenerators.stringId("crafting/spatial_collapse_cell_4"));
+        ShapelessRecipeBuilder
+                .shapeless(this.items, RecipeCategory.MISC, AGSingletons.SPATIAL_COLLAPSE_CELL_4)
+                .requires(AGSingletons.SPATIAL_COLLAPSE_CELL_HOUSING)
+                .requires(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_4)
+                .unlockedBy(HAS_ITEM, has(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_4))
+                .save(this.output, AppliedGenerators.stringId("crafting/spatial_collapse_cell_4_storage"));
 
         // Smelting Recipes
         // Copper Ingot
@@ -875,6 +951,51 @@ public class AGRecipeProvider extends RecipeProvider {
                 .input(AGSingletons.IGNIX_CRYSTAL, 1)
                 .input(Items.AMETHYST_SHARD, 2)
                 .save(this.output, AppliedGenerators.id("synthesizer/advanced_resonance_generator"));
+        // Electron-Degenerate Core
+        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.ELECTRON_DEGENERATE_CORE, 1, 250000, this.items, this.fluids)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 2)
+                .input(AEBlocks.QUARTZ_BLOCK, 8)
+                .input(AEItems.FLUIX_CRYSTAL, 4)
+                .fluid(Fluids.LAVA, 50)
+                .save(this.output, AppliedGenerators.id("synthesizer/electron_degenerate_core"));
+        // Neutron-Degenerate Core
+        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.NEUTRON_DEGENERATE_CORE, 1, 500000, this.items, this.fluids)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 4)
+                .input(AGSingletons.ELECTRON_DEGENERATE_CORE, 8)
+                .input(AGSingletons.IGNIX_CRYSTAL, 4)
+                .fluid(Fluids.LAVA, 100)
+                .save(this.output, AppliedGenerators.id("synthesizer/neutron_degenerate_core"));
+        // Quark-Degenerate Core
+        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.QUARK_DEGENERATE_CORE, 1, 2000000, this.items, this.fluids)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 8)
+                .input(AGSingletons.NEUTRON_DEGENERATE_CORE, 8)
+                .input(AEItems.SINGULARITY, 4)
+                .fluid(Fluids.LAVA, 200)
+                .save(this.output, AppliedGenerators.id("synthesizer/quark_degenerate_core"));
+        // 1³ Spatial Collapse Component
+        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_1, 1, 1000000, this.items, this.fluids)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 8)
+                .input(AGSingletons.ELECTRON_DEGENERATE_CORE, 4)
+                .input(AGSingletons.IGNIX_CRYSTAL, 4)
+                .input(AEItems.ENGINEERING_PROCESSOR)
+                .fluid(Fluids.LAVA, 1000)
+                .save(this.output, AppliedGenerators.id("synthesizer/spatial_collapse_component_1"));
+        // 2³ Spatial Collapse Component
+        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_2, 1, 5000000, this.items, this.fluids)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 32)
+                .input(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_1, 4)
+                .input(AGSingletons.NEUTRON_DEGENERATE_CORE, 16)
+                .input(AEItems.ENGINEERING_PROCESSOR)
+                .fluid(Fluids.LAVA, 4000)
+                .save(this.output, AppliedGenerators.id("synthesizer/spatial_collapse_component_2"));
+        // 4³ Spatial Collapse Component
+        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_4, 1, 10000000, this.items, this.fluids)
+                .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 256)
+                .input(AGSingletons.SPATIAL_COLLAPSE_COMPONENT_2, 4)
+                .input(AGSingletons.QUARK_DEGENERATE_CORE, 64)
+                .input(AEItems.ENGINEERING_PROCESSOR)
+                .fluid(Fluids.LAVA, 10000)
+                .save(this.output, AppliedGenerators.id("synthesizer/spatial_collapse_component_4"));
 
         // World Transformation Recipes
         // Ember Crystal (Duplicate)
@@ -914,6 +1035,21 @@ public class AGRecipeProvider extends RecipeProvider {
                 Ingredient.of(AGSingletons.EMBER_CRYSTAL_CHARGED),
                 Ingredient.of(Items.REDSTONE),
                 Ingredient.of(Items.QUARTZ)
+        );
+
+        // Cell Disassembly Recipes
+        this.addCellDisassembly("spatial_collapse_cell_1", AGSingletons.SPATIAL_COLLAPSE_CELL_1.asItem(), AGSingletons.SPATIAL_COLLAPSE_COMPONENT_1.asItem());
+        this.addCellDisassembly("spatial_collapse_cell_2", AGSingletons.SPATIAL_COLLAPSE_CELL_2.asItem(), AGSingletons.SPATIAL_COLLAPSE_COMPONENT_2.asItem());
+        this.addCellDisassembly("spatial_collapse_cell_4", AGSingletons.SPATIAL_COLLAPSE_CELL_4.asItem(), AGSingletons.SPATIAL_COLLAPSE_COMPONENT_4.asItem());
+    }
+
+    private void addCellDisassembly(String name, Item cell, Item component) {
+        this.output.accept(
+                ResourceKey.create(Registries.RECIPE, AppliedGenerators.id("cell_disassembly/" + name)),
+                new StorageCellDisassemblyRecipe(cell,
+                        List.of(new ItemStackTemplate(AGSingletons.SPATIAL_COLLAPSE_CELL_HOUSING.asItem()), new ItemStackTemplate(component))
+                ),
+                null
         );
     }
 

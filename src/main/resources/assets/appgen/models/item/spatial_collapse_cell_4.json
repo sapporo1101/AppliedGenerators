@@ -1,0 +1,6 @@
+{
+    "parent": "minecraft:item/generated",
+    "textures": {
+        "layer0": "appgen:item/spatial_collapse_cells/4"
+    }
+}
