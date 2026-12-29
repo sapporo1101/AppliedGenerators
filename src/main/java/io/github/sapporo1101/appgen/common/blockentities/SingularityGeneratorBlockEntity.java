@@ -257,16 +257,16 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
         if (this.upgrades == null) {
             return this.getBaseGeneratePerTick();
         }
-        double upgradeMultiplier = 1 + this.upgrades.getInstalledUpgrades(AEItems.SPEED_CARD) * 0.5;
-        return (long) (this.getBaseGeneratePerTick() * upgradeMultiplier);
+        int count = this.upgrades.getInstalledUpgrades(AEItems.SPEED_CARD);
+        return (this.getBaseGeneratePerTick() * (100L + count * 5L) + 50L) / 100L;
     }
 
     public long getFEPerSingularity() {
         if (this.upgrades == null) {
             return this.getBaseFEPerSingularity();
         }
-        double upgradeMultiplier = 1 + this.upgrades.getInstalledUpgrades(AEItems.ENERGY_CARD) * 0.5;
-        return (long) (getBaseFEPerSingularity() * upgradeMultiplier);
+        int count = this.upgrades.getInstalledUpgrades(AEItems.ENERGY_CARD);
+        return (this.getBaseFEPerSingularity() * (100L + count * 10L) + 50L) / 100L;
     }
 
     public long sendFEToNetwork(long amount) {
@@ -315,12 +315,12 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
 
         @Override
         long getBaseGeneratePerTick() {
-            return 100;
+            return 50;
         }
 
         @Override
         long getBaseFEPerSingularity() {
-            return 10_000_000;
+            return 2_000_000;
         }
     }
 
@@ -332,12 +332,12 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
 
         @Override
         long getBaseGeneratePerTick() {
-            return 400;
+            return 200;
         }
 
         @Override
         long getBaseFEPerSingularity() {
-            return 20_000_000;
+            return 4_000_000;
         }
     }
 
@@ -349,12 +349,12 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
 
         @Override
         long getBaseGeneratePerTick() {
-            return 1_600;
+            return 800;
         }
 
         @Override
         long getBaseFEPerSingularity() {
-            return 40_000_000;
+            return 8_000_000;
         }
     }
 
@@ -366,12 +366,12 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
 
         @Override
         long getBaseGeneratePerTick() {
-            return 6_400;
+            return 3_200;
         }
 
         @Override
         long getBaseFEPerSingularity() {
-            return 80_000_000;
+            return 16_000_000;
         }
     }
 
@@ -383,12 +383,12 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
 
         @Override
         long getBaseGeneratePerTick() {
-            return 25_600;
+            return 12_800;
         }
 
         @Override
         long getBaseFEPerSingularity() {
-            return 160_000_000;
+            return 32_000_000;
         }
     }
 
@@ -400,12 +400,12 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
 
         @Override
         long getBaseGeneratePerTick() {
-            return 102_400;
+            return 51_200;
         }
 
         @Override
         long getBaseFEPerSingularity() {
-            return 320_000_000;
+            return 64_000_000;
         }
     }
 
@@ -417,12 +417,12 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
 
         @Override
         long getBaseGeneratePerTick() {
-            return 409_600;
+            return 204_800;
         }
 
         @Override
         long getBaseFEPerSingularity() {
-            return 640_000_000;
+            return 128_000_000;
         }
     }
 
@@ -434,12 +434,12 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
 
         @Override
         long getBaseGeneratePerTick() {
-            return 1_638_400;
+            return 819_200;
         }
 
         @Override
         long getBaseFEPerSingularity() {
-            return 1_280_000_000;
+            return 256_000_000;
         }
     }
 
@@ -451,12 +451,12 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
 
         @Override
         long getBaseGeneratePerTick() {
-            return 6_553_600;
+            return 3_276_800;
         }
 
         @Override
         long getBaseFEPerSingularity() {
-            return 2_560_000_000L;
+            return 512_000_000;
         }
     }
 
@@ -468,12 +468,12 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
 
         @Override
         long getBaseGeneratePerTick() {
-            return 26_214_400;
+            return 13_107_200;
         }
 
         @Override
         long getBaseFEPerSingularity() {
-            return 5_120_000_000L;
+            return 1_024_000_000;
         }
     }
 }

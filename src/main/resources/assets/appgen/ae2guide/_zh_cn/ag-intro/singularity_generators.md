@@ -46,16 +46,16 @@ item_ids:
 
 | 奇点发电机                                               | 每个奇点产出的FE（默认） | 每刻生产的FE（默认） |
 |-----------------------------------------------------|---------------------:|------------------:|
-| <ItemLink id="appgen:singularity_generator_1k" />   |            1,000,000 |               200 |
-| <ItemLink id="appgen:singularity_generator_4k" />   |            4,000,000 |               800 |
-| <ItemLink id="appgen:singularity_generator_16k" />  |           16,000,000 |             3,200 |
-| <ItemLink id="appgen:singularity_generator_64k" />  |           64,000,000 |            12,800 |
-| <ItemLink id="appgen:singularity_generator_256k" /> |          256,000,000 |            51,200 |
-| <ItemLink id="appgen:singularity_generator_1m" />   |        1,024,000,000 |           204,800 |
-| <ItemLink id="appgen:singularity_generator_4m" />   |        4,096,000,000 |           819,200 |
-| <ItemLink id="appgen:singularity_generator_16m" />  |       16,384,000,000 |         3,276,800 |
-| <ItemLink id="appgen:singularity_generator_64m" />  |       65,536,000,000 |        13,107,200 |
-| <ItemLink id="appgen:singularity_generator_256m" /> |      262,144,000,000 |        52,428,800 |
+| <ItemLink id="appgen:singularity_generator_1k" />   |            2,000,000 |                50 |
+| <ItemLink id="appgen:singularity_generator_4k" />   |            4,000,000 |               200 |
+| <ItemLink id="appgen:singularity_generator_16k" />  |            8,000,000 |               800 |
+| <ItemLink id="appgen:singularity_generator_64k" />  |           16,000,000 |             3,200 |
+| <ItemLink id="appgen:singularity_generator_256k" /> |           32,000,000 |            12,800 |
+| <ItemLink id="appgen:singularity_generator_1m" />   |           64,000,000 |            51,200 |
+| <ItemLink id="appgen:singularity_generator_4m" />   |          128,000,000 |           204,800 |
+| <ItemLink id="appgen:singularity_generator_16m" />  |          256,000,000 |           819,200 |
+| <ItemLink id="appgen:singularity_generator_64m" />  |          512,000,000 |         3,276,800 |
+| <ItemLink id="appgen:singularity_generator_256m" /> |        1,024,000,000 |        13,107,200 |
 
 ## 设置
 
@@ -68,5 +68,5 @@ item_ids:
 
 奇点发电机支持以下[升级](ae2:items-blocks-machines/upgrade_cards.md)：
 
--   <ItemLink id="ae2:speed_card" /> 提升50%的产能速率，最多提升150%（即原速率的250%）。
--   <ItemLink id="ae2:energy_card" /> 提升50%的产能效率，最多提升150%（即原效率的250%）。
+-   <ItemLink id="ae2:speed_card" /> 提升5%的产能速率，最多提升15%（即原速率的115%）。
+-   <ItemLink id="ae2:energy_card" /> 提升10%的产能效率，最多提升30%（即原效率的130%）。
