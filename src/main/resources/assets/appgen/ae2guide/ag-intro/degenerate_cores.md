@@ -25,7 +25,7 @@ and as high-output fuel blocks for the [Spatial Collapse Generator](appgen:ag-in
 
 ## Multipliers
 
-Each Degenerate Core captured inside a Spatial Collapse Cell multiplies the cell's total FE output exponentially:
+Each Degenerate Core captured inside a Spatial Collapse Cell provides **1,000,000 FE** of base energy (double that of a normal block) and multiplies the cell's total FE output exponentially:
 
 | Core | Multiplier per Block | 64 Blocks (4³) Total Multiplier |
 |---|---:|---:|
