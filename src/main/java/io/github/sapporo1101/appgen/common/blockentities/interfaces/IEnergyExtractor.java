@@ -21,7 +21,7 @@ public interface IEnergyExtractor {
     AEKey FE_KEY = FluxKey.of(EnergyType.FE);
 
     default long sendFEToNetwork(long amount, IGridNode node, MachineSource source) {
-        if (node == null) return 0;
+        if (node == null || amount <= 0) return 0;
 
         IGrid grid = node.getGrid();
         IStorageService storage = grid.getStorageService();
@@ -30,31 +30,26 @@ public interface IEnergyExtractor {
     }
 
     default long sendFEToAdjacentBlock(long amount, Set<Direction> outputSides, BlockPos pos, Level level) {
-        if (level == null) return 0;
+        if (level == null || amount <= 0) return 0;
 
         long sending = amount;
-        sides:
         for (Direction dir : outputSides) {
             if (sending <= 0) break;
             BlockPos targetPos = pos.relative(dir);
             EnergyHandler storage = level.getCapability(Capabilities.Energy.BLOCK, targetPos, dir.getOpposite());
             if (storage != null) {
                 while (sending > 0) {
-                    int canInsert;
-                    try (Transaction simulation = Transaction.openRoot()) {
-                        int batch = (int) Math.min(sending, Integer.MAX_VALUE);
-                        canInsert = storage.insert(batch, simulation);
-                    }
-
-                    if (canInsert <= 0) continue sides;
-
+                    int batch = (int) Math.min(sending, Integer.MAX_VALUE);
+                    int inserted;
                     try (Transaction transaction = Transaction.openRoot()) {
-                        int inserted = storage.insert(canInsert, transaction);
+                        inserted = storage.insert(batch, transaction);
                         if (inserted > 0) {
                             transaction.commit();
-                            sending -= inserted;
                         }
                     }
+                    if (inserted <= 0) break;
+                    sending -= Math.min(inserted, batch);
+                    if (inserted < batch) break;
                 }
             }
         }
