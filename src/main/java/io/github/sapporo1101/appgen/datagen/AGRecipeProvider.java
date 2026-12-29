@@ -37,6 +37,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.pedroksl.advanced_ae.recipes.ReactionChamberRecipeBuilder;
 import org.jetbrains.annotations.NotNull;
@@ -782,6 +783,36 @@ public class AGRecipeProvider extends RecipeProvider {
                 .output(AGSingletons.EMBER_CRYSTAL, 4)
                 .power(2000)
                 .save(extendedaeOutput, AppliedGenerators.id("pulverizer/recycle_budding_ember"));
+        // Copper Ingot -> Copper Dust
+        PulverizerRecipeBuilder.crush(Tags.Items.INGOTS_COPPER, this.items)
+                .output(AGSingletons.COPPER_DUST)
+                .power(1000)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/copper_ingot"));
+        // Copper Block -> Copper Dust
+        PulverizerRecipeBuilder.crush(Tags.Items.STORAGE_BLOCKS_COPPER, this.items)
+                .output(AGSingletons.COPPER_DUST, 9)
+                .power(1000)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/copper_block"));
+        // Gold Ingot -> Gold Dust
+        PulverizerRecipeBuilder.crush(Tags.Items.INGOTS_GOLD, this.items)
+                .output(AGSingletons.GOLD_DUST)
+                .power(1000)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/gold_ingot"));
+        // Gold Block -> Gold Dust
+        PulverizerRecipeBuilder.crush(Tags.Items.STORAGE_BLOCKS_GOLD, this.items)
+                .output(AGSingletons.GOLD_DUST, 9)
+                .power(1000)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/gold_block"));
+        // Netherite Ingot -> Netherite Dust
+        PulverizerRecipeBuilder.crush(Tags.Items.INGOTS_NETHERITE, this.items)
+                .output(AGSingletons.NETHERITE_DUST)
+                .power(1000)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/netherite_ingot"));
+        // Netherite Block -> Netherite Dust
+        PulverizerRecipeBuilder.crush(Tags.Items.STORAGE_BLOCKS_NETHERITE, this.items)
+                .output(AGSingletons.NETHERITE_DUST, 9)
+                .power(1000)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/netherite_block"));
 
         // Crystal Fixer Recipes
         // Chipped Budding Ember
