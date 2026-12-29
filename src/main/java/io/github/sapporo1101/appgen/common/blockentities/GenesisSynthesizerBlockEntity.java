@@ -38,7 +38,6 @@ import io.github.sapporo1101.appgen.recipe.GenesisSynthesizerRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponentMap;
-import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
@@ -59,6 +58,7 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
     public static final long POWER_MAXIMUM_AMOUNT = 10_000_000;
     public static final int MAX_PROGRESS = 200;
     public static final int MAX_CRYSTAL_TANK = 1000;
+    private static final int WORKING_GRACE_TICKS = 5;
 
     private final InternalInventory inputInv = new AppEngInternalInventory(this, 9, 64, new RestrictItemFilter(AGSingletons.EMBER_CRYSTAL_CHARGED.get()));
     private final InternalInventory crystalInv = new AppEngInternalInventory(this, 1, 64, new AllowItemFilter(AGSingletons.EMBER_CRYSTAL_CHARGED.get()));
@@ -73,6 +73,8 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
     private final ConfigManager configManager = new ConfigManager(this::onConfigChanged);
     private final GenericStackInv crystalTank = new GenericItemTank(null, AGSingletons.EMBER_CRYSTAL_CHARGED.get());
     private boolean isWorking = false;
+    private int workingGraceTicks = 0;
+    private boolean chargingCrystalTank = false;
     private boolean hasInventoryChanged = false;
     private GenesisSynthesizerRecipe cachedTask = null;
     private int progress = 0;
@@ -83,6 +85,7 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
 
     public GenesisSynthesizerBlockEntity(BlockEntityType<?> blockEntityType, BlockPos pos, BlockState blockState) {
         super(blockEntityType, pos, blockState);
+        this.isWorking = blockState.hasProperty(GenesisSynthesizerBlock.WORKING) && blockState.getValue(GenesisSynthesizerBlock.WORKING);
         this.getMainNode().setIdlePowerUsage(0).addService(IGridTickable.class, this);
         this.setInternalMaxPower(POWER_MAXIMUM_AMOUNT);
         this.setPowerSides(getGridConnectableSides(getOrientation()));
@@ -92,29 +95,6 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
     @Override
     public Set<Direction> getGridConnectableSides(BlockOrientation orientation) {
         return EnumSet.complementOf(EnumSet.of(orientation.getSide(RelativeSide.TOP)));
-    }
-
-    @Override
-    protected boolean readFromStream(RegistryFriendlyByteBuf data) {
-        var changed = super.readFromStream(data);
-        boolean newIsWorking = data.readBoolean();
-        if (this.isWorking != newIsWorking) {
-            this.isWorking = newIsWorking;
-            changed = true;
-        }
-        int newProgress = data.readInt();
-        if (this.progress != newProgress) {
-            this.progress = newProgress;
-            changed = true;
-        }
-        return changed;
-    }
-
-    @Override
-    protected void writeToStream(RegistryFriendlyByteBuf data) {
-        super.writeToStream(data);
-        data.writeBoolean(this.isWorking);
-        data.writeInt(this.progress);
     }
 
     @Override
@@ -181,6 +161,7 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
     public void clearContent() {
         super.clearContent();
         this.tankInv.clear();
+        this.crystalTank.clear();
         this.upgrades.clear();
     }
 
@@ -273,11 +254,9 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
 
     public void setWorking(boolean work) {
         if (work != this.isWorking) {
+            this.isWorking = work;
             this.updateBlockState(work);
-            this.markForUpdate();
         }
-
-        this.isWorking = work;
     }
 
     public InternalInventory getOutput() {
@@ -303,7 +282,7 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
 
     @Override
     public TickingRequest getTickingRequest(IGridNode node) {
-        return new TickingRequest(TickRates.Inscriber, !this.hasAutoExportWork() && !this.hasCraftWork());
+        return new TickingRequest(TickRates.Inscriber, !this.hasAutoExportWork() && !this.hasCraftWork() && !this.isWorking);
     }
 
     @Override
@@ -311,18 +290,28 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
         if (this.hasInventoryChanged) {
             if (this.level != null) {
                 GenesisSynthesizerRecipe recipe = this.findRecipe(this.level);
-                if (recipe == null) {
+                if (recipe != this.cachedTask) {
                     this.setProgress(0);
-                    this.setWorking(false);
-                    this.cachedTask = null;
+                    this.cachedTask = recipe;
+                    if (recipe == null && this.workingGraceTicks <= 0) {
+                        this.setWorking(false);
+                    }
                 }
             }
-
-            this.markForUpdate();
             this.hasInventoryChanged = false;
         }
 
-        if (this.hasCraftWork() && this.getGridNode() != null && this.getGridNode().isOnline()) {
+        boolean online = this.getGridNode() != null && this.getGridNode().isOnline();
+        if (!online) {
+            this.workingGraceTicks = 0;
+            this.setWorking(false);
+            this.showWarning = false;
+            if (this.sendStack()) return TickRateModulation.URGENT;
+            return this.hasAutoExportWork() || this.hasCraftWork() ? TickRateModulation.SLOWER : TickRateModulation.SLEEP;
+        }
+
+        if (this.hasCraftWork()) {
+            this.workingGraceTicks = 0;
             this.setWorking(true);
             getMainNode().ifPresent(grid -> {
                 IEnergyService eg = grid.getEnergyService();
@@ -330,11 +319,11 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
 
                 final int speedFactor =
                         switch (this.upgrades.getInstalledUpgrades(AEItems.SPEED_CARD)) {
-                            case 1 -> 4; // 50 ticks
-                            case 2 -> 8; // 25 ticks
-                            case 3 -> 16; // 12 ticks
-                            case 4 -> 32; // 6 ticks
-                            default -> 2; // 100 ticks
+                            case 1 -> 8; // 25 ticks
+                            case 2 -> 16; // 13 ticks
+                            case 3 -> 32; // 7 ticks
+                            case 4 -> 64; // 4 ticks
+                            default -> 4; // 50 ticks
                         };
 
                 final int progressReq = MAX_PROGRESS - this.getProgress();
@@ -359,19 +348,21 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
                     src.extractAEPower(aeConsumption, Actionable.MODULATE, PowerMultiplier.CONFIG);
                     this.addProgress(speedFactor);
                     this.showWarning = false;
-                } else if (powerReq != 0) {
-                    var progressRatio = src == this
-                            ? powerReq / aeConsumption
-                            : (powerReq - 10 * eg.getIdlePowerUsage()) / aeConsumption;
-                    var factor = Mth.floor(progressRatio * speedFactor);
+                } else {
+                    if (powerReq > 0) {
+                        var progressRatio = src == this
+                                ? powerReq / aeConsumption
+                                : (powerReq - 10 * eg.getIdlePowerUsage()) / aeConsumption;
+                        var factor = Mth.floor(progressRatio * speedFactor);
 
-                    if (factor > 1) {
-                        var extracted = src.extractAEPower(
-                                (double) (aeConsumption * factor) / speedFactor,
-                                Actionable.MODULATE,
-                                PowerMultiplier.CONFIG);
-                        var actualFactor = Mth.floor(extracted / aeConsumption * speedFactor);
-                        this.addProgress(actualFactor);
+                        if (factor > 1) {
+                            var extracted = src.extractAEPower(
+                                    (double) (aeConsumption * factor) / speedFactor,
+                                    Actionable.MODULATE,
+                                    PowerMultiplier.CONFIG);
+                            var actualFactor = Mth.floor(extracted / aeConsumption * speedFactor);
+                            this.addProgress(actualFactor);
+                        }
                     }
 
                     this.showWarning = true;
@@ -439,20 +430,34 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
                                                 fluidStack.getAmount()));
                             }
                         }
+
+                        this.chargeCrystalTank();
                     }
                 }
                 this.saveChanges();
+                this.sendStack();
                 this.cachedTask = null;
-                this.setWorking(false);
+                this.hasInventoryChanged = false;
+                if (!this.hasCraftWork()) {
+                    this.workingGraceTicks = WORKING_GRACE_TICKS;
+                }
+                return TickRateModulation.URGENT;
             }
         } else {
-            this.setWorking(false);
             this.showWarning = false;
+            if (this.workingGraceTicks > 0) {
+                this.workingGraceTicks--;
+                if (this.workingGraceTicks == 0) {
+                    this.setWorking(false);
+                }
+            } else {
+                this.setWorking(false);
+            }
         }
 
         if (this.sendStack()) return TickRateModulation.URGENT;
 
-        return this.hasCraftWork()
+        return this.workingGraceTicks > 0 || this.hasCraftWork()
                 ? TickRateModulation.URGENT
                 : this.hasAutoExportWork() ? TickRateModulation.SLOWER : TickRateModulation.SLEEP;
     }
@@ -468,7 +473,6 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
     private boolean hasCraftWork() {
         var task = this.getTask();
         if (task != null) {
-            // Only process if the result would fit.
             if (task.isItemOutput()) {
                 return this.outputInv.insertItem(0, task.getResultItem(), true).isEmpty();
             } else {
@@ -478,7 +482,7 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
         }
 
         this.setProgress(0);
-        return this.isWorking();
+        return false;
     }
 
     @Override
@@ -521,15 +525,22 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
     }
 
     private void chargeCrystalTank() {
-        if (!this.crystalInv.getStackInSlot(0).isEmpty()) {
-            ItemStack crystalInvStack = this.crystalInv.getStackInSlot(0);
-            if (crystalInvStack != null && crystalInvStack.is(AGSingletons.EMBER_CRYSTAL_CHARGED)) {
-                if (this.getCrystalCount() < MAX_CRYSTAL_TANK) {
-                    ItemStack extracted = this.crystalInv.extractItem(0, MAX_CRYSTAL_TANK - this.getCrystalCount(), false);
-                    GenericStack crystalTankStack = this.crystalTank.getStack(0);
-                    ItemStack crystalTankItemStack = crystalTankStack != null ? ((AEItemKey) crystalTankStack.what()).toStack((int) crystalTankStack.amount()) : ItemStack.EMPTY;
-                    extracted.setCount(extracted.getCount() + crystalTankItemStack.getCount());
-                    this.crystalTank.setStack(0, GenericStack.fromItemStack(extracted));
+        if (this.chargingCrystalTank) return;
+        ItemStack crystalInvStack = this.crystalInv.getStackInSlot(0);
+        if (!crystalInvStack.isEmpty() && crystalInvStack.is(AGSingletons.EMBER_CRYSTAL_CHARGED)) {
+            int current = this.getCrystalCount();
+            int space = MAX_CRYSTAL_TANK - current;
+            if (space > 0) {
+                this.chargingCrystalTank = true;
+                try {
+                    ItemStack extracted = this.crystalInv.extractItem(0, space, false);
+                    if (!extracted.isEmpty()) {
+                        this.crystalTank.setStack(0, new GenericStack(
+                                AEItemKey.of(AGSingletons.EMBER_CRYSTAL_CHARGED),
+                                current + extracted.getCount()));
+                    }
+                } finally {
+                    this.chargingCrystalTank = false;
                 }
             }
         }
@@ -600,7 +611,7 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
 
         public boolean canAdd(int slot, AEFluidKey key, int amount) {
             var stack = this.getStack(slot);
-            if (stack == null) return true;
+            if (stack == null) return amount <= this.getMaxAmount(key);
             if (!stack.what().equals(key)) return false;
             return stack.amount() + amount <= this.getMaxAmount(key);
         }
@@ -611,7 +622,6 @@ public class GenesisSynthesizerBlockEntity extends AENetworkedPoweredBlockEntity
             var stack = this.getStack(slot);
             var newAmount = amount;
             if (stack != null) newAmount += (int) stack.amount();
-            assert stack != null;
             this.setStack(slot, new GenericStack(key, newAmount));
             return amount;
         }
