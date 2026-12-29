@@ -17,6 +17,7 @@ import com.glodblock.github.extendedae.common.EAESingletons;
 import com.glodblock.github.extendedae.recipe.CircuitCutterRecipeBuilder;
 import com.glodblock.github.extendedae.recipe.CrystalAssemblerRecipeBuilder;
 import com.glodblock.github.extendedae.recipe.CrystalFixerRecipeBuilder;
+import com.glodblock.github.extendedae.recipe.PulverizerRecipeBuilder;
 import io.github.sapporo1101.appgen.AppliedGenerators;
 import io.github.sapporo1101.appgen.common.AGSingletons;
 import io.github.sapporo1101.appgen.recipe.GenesisSynthesizerRecipeBuilder;
@@ -36,6 +37,7 @@ import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
+import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
 import net.pedroksl.advanced_ae.recipes.ReactionChamberRecipeBuilder;
 import org.jetbrains.annotations.NotNull;
 
@@ -736,6 +738,51 @@ public class AGRecipeProvider extends RecipeProvider {
                 .input(AGSingletons.EMBER_BLOCK)
                 .save(this.output, AppliedGenerators.id("cutter/printed_origination_processor"));
 
+        // ME Pulverizer Recipes (ExtendedAE)
+        RecipeOutput extendedaeOutput = this.output.withConditions(new ModLoadedCondition("extendedae"));
+        // Ember Crystal
+        PulverizerRecipeBuilder.crush(Ingredient.of(AGSingletons.EMBER_CRYSTAL, AGSingletons.EMBER_CRYSTAL_CHARGED))
+                .output(AGSingletons.EMBER_DUST)
+                .power(500)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/ember_crystal"));
+        // Ember Block
+        PulverizerRecipeBuilder.crush(AGTags.EMBER_BLOCK, this.items)
+                .output(AGSingletons.EMBER_DUST, 4)
+                .power(2000)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/ember_block"));
+        // Ignix Crystal
+        PulverizerRecipeBuilder.crush(AGTags.IGNIX_CRYSTAL, this.items)
+                .output(AGSingletons.IGNIX_DUST)
+                .power(500)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/ignix_crystal"));
+        // Ignix Block
+        PulverizerRecipeBuilder.crush(AGTags.IGNIX_BLOCK, this.items)
+                .output(AGSingletons.IGNIX_DUST, 4)
+                .power(2000)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/ignix_block"));
+        // Ember Cluster
+        PulverizerRecipeBuilder.crush(AGSingletons.EMBER_CLUSTER)
+                .output(AGSingletons.EMBER_CRYSTAL, 4)
+                .output(AGSingletons.EMBER_CRYSTAL, 2, 0.5)
+                .output(AGSingletons.EMBER_DUST, 2, 0.2)
+                .power(3000)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/ember_cluster"));
+        // Ember Ungrown Buds
+        PulverizerRecipeBuilder.crush(Ingredient.of(AGSingletons.EMBER_BUD_SMALL, AGSingletons.EMBER_BUD_MEDIUM, AGSingletons.EMBER_BUD_LARGE))
+                .output(AGSingletons.EMBER_DUST)
+                .power(500)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/ember_ungrown_bud"));
+        // Recycle Budding Ember
+        PulverizerRecipeBuilder.crush(Ingredient.of(
+                        AGSingletons.BUDDING_EMBER_CHIPPED,
+                        AGSingletons.BUDDING_EMBER_FLAWED,
+                        AGSingletons.BUDDING_EMBER_FLAWLESS,
+                        AGSingletons.BUDDING_EMBER_DAMAGED
+                ))
+                .output(AGSingletons.EMBER_CRYSTAL, 4)
+                .power(2000)
+                .save(extendedaeOutput, AppliedGenerators.id("pulverizer/recycle_budding_ember"));
+
         // Crystal Fixer Recipes
         // Chipped Budding Ember
         CrystalFixerRecipeBuilder.fixer(AGSingletons.BUDDING_EMBER_DAMAGED.get(), AGSingletons.BUDDING_EMBER_CHIPPED.get(), this.items)
@@ -852,13 +899,13 @@ public class AGRecipeProvider extends RecipeProvider {
                 .input(AEItems.CERTUS_QUARTZ_CRYSTAL, 2)
                 .fluid(Fluids.WATER, 100)
                 .save(this.output, AppliedGenerators.id("synthesizer/cable_anchor"));
-        // Stack Smelting Card
-        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.STACK_SMELTING_CARD, 1, 500000, this.items, this.fluids)
+        // Stack Processing Card
+        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.STACK_PROCESSING_CARD, 1, 500000, this.items, this.fluids)
                 .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 200)
                 .input(AEItems.ADVANCED_CARD)
                 .input(Items.NETHERITE_BLOCK)
                 .fluid(Fluids.LAVA, 5000)
-                .save(this.output, AppliedGenerators.id("synthesizer/stack_smelting_card"));
+                .save(this.output, AppliedGenerators.id("synthesizer/stack_processing_card"));
         // Singularity (From Reaction Chamber)
         GenesisSynthesizerRecipeBuilder.synthesize(AEItems.SINGULARITY, 1, 1000000, this.items, this.fluids)
                 .input(AEItems.MATTER_BALL, 64)

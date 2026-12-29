@@ -8,7 +8,7 @@ import io.github.sapporo1101.appgen.common.blocks.*;
 import io.github.sapporo1101.appgen.common.blocks.networking.FluxCellBlockItem;
 import io.github.sapporo1101.appgen.common.items.CommonItem;
 import io.github.sapporo1101.appgen.common.items.SpatialCollapseCellItem;
-import io.github.sapporo1101.appgen.common.items.StackSmeltingCardItem;
+import io.github.sapporo1101.appgen.common.items.StackProcessingCardItem;
 import io.github.sapporo1101.appgen.common.parts.ResonanceGeneratorPart;
 import io.github.sapporo1101.appgen.menu.helper.DirectionSet;
 import net.minecraft.world.level.block.Block;
@@ -82,7 +82,7 @@ public class AGSingletons {
     public static DeferredItem<@NotNull CommonItem> COMPONENT_16M;
     public static DeferredItem<@NotNull CommonItem> COMPONENT_64M;
     public static DeferredItem<@NotNull CommonItem> COMPONENT_256M;
-    public static DeferredItem<@NotNull StackSmeltingCardItem> STACK_SMELTING_CARD;
+    public static DeferredItem<@NotNull StackProcessingCardItem> STACK_PROCESSING_CARD;
     public static DeferredItem<@NotNull CommonItem> SPATIAL_COLLAPSE_CELL_HOUSING;
     public static DeferredItem<@NotNull CommonItem> SPATIAL_COLLAPSE_COMPONENT_1;
     public static DeferredItem<@NotNull CommonItem> SPATIAL_COLLAPSE_COMPONENT_2;
@@ -160,7 +160,7 @@ public class AGSingletons {
         COMPONENT_16M = regHandler.item("generating_component_16m", CommonItem::new);
         COMPONENT_64M = regHandler.item("generating_component_64m", CommonItem::new);
         COMPONENT_256M = regHandler.item("generating_component_256m", CommonItem::new);
-        STACK_SMELTING_CARD = regHandler.item("stack_smelting_card", StackSmeltingCardItem::new);
+        STACK_PROCESSING_CARD = regHandler.item("stack_processing_card", StackProcessingCardItem::new);
         SPATIAL_COLLAPSE_CELL_HOUSING = regHandler.item("spatial_collapse_cell_housing", CommonItem::new);
         SPATIAL_COLLAPSE_COMPONENT_1 = regHandler.item("spatial_collapse_component_1", CommonItem::new);
         SPATIAL_COLLAPSE_COMPONENT_2 = regHandler.item("spatial_collapse_component_2", CommonItem::new);

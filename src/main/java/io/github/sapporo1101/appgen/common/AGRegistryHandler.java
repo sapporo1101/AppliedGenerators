@@ -15,6 +15,7 @@ import appeng.blockentity.AEBaseInvBlockEntity;
 import appeng.blockentity.ClientTickingBlockEntity;
 import appeng.blockentity.ServerTickingBlockEntity;
 import appeng.blockentity.powersink.AEBasePoweredBlockEntity;
+import appeng.core.definitions.AEBlocks;
 import appeng.core.definitions.AEItems;
 import appeng.core.localization.InGameTooltip;
 import appeng.items.AEBaseItem;
@@ -30,6 +31,7 @@ import io.github.sapporo1101.appgen.common.parts.ResonanceGeneratorPart;
 import io.github.sapporo1101.appgen.menu.*;
 import io.github.sapporo1101.appgen.recipe.GenesisSynthesizerRecipe;
 import io.github.sapporo1101.appgen.recipe.GenesisSynthesizerRecipeSerializer;
+import io.github.sapporo1101.appgen.xmod.extendedae.ExtendedAECompat;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -45,6 +47,7 @@ import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.bus.api.IEventBus;
+import net.neoforged.fml.ModList;
 import net.neoforged.neoforge.capabilities.Capabilities;
 import net.neoforged.neoforge.registries.DeferredBlock;
 import net.neoforged.neoforge.registries.DeferredHolder;
@@ -230,7 +233,11 @@ public class AGRegistryHandler extends RegistryHandler {
         Upgrades.add(AEItems.SPEED_CARD, AGSingletons.FLUX_GENERATOR_256M, 3, "upgrade.appgen.flux_generator");
         Upgrades.add(AEItems.REDSTONE_CARD, AGSingletons.FLUX_GENERATOR_256M, 1, "upgrade.appgen.flux_generator");
         Upgrades.add(AEItems.SPEED_CARD, AGSingletons.SMELTER, 4);
-        Upgrades.add(AGSingletons.STACK_SMELTING_CARD, AGSingletons.SMELTER, 1);
+        Upgrades.add(AGSingletons.STACK_PROCESSING_CARD, AGSingletons.SMELTER, 1);
+        Upgrades.add(AGSingletons.STACK_PROCESSING_CARD, AEBlocks.INSCRIBER, 1);
+        if (ModList.get().isLoaded("extendedae")) {
+            ExtendedAECompat.registerUpgrades();
+        }
         Upgrades.add(AEItems.SPEED_CARD, AGSingletons.SPATIAL_COLLAPSE_GENERATOR, 2);
         Upgrades.add(AEItems.REDSTONE_CARD, AGSingletons.SPATIAL_COLLAPSE_GENERATOR, 1);
     }

@@ -2,9 +2,19 @@
     "required": true,
     "minVersion": "0.8",
     "package": "io.github.sapporo1101.appgen.mixin",
+    "plugin": "io.github.sapporo1101.appgen.mixin.AGMixinPlugin",
     "compatibilityLevel": "JAVA_25",
     "refmap": "appgen.refmap.json",
-    "mixins": ["FallingBlockEntityMixin", "GenericStackInvHandlerMixin", "ItemEntityMixin"],
+    "mixins": [
+        "FallingBlockEntityMixin",
+        "GenericStackInvHandlerMixin",
+        "InscriberBlockEntityMixin",
+        "ItemEntityMixin",
+        "extendedae.RecipeExecutorMixin",
+        "extendedae.TileCircuitCutterMixin",
+        "extendedae.TileCrystalAssemblerMixin",
+        "extendedae.TilePulverizerMixin"
+    ],
     "client": [
         "AbstractContainerScreenMixin",
         "RecipeTypeMappingMixin"

@@ -62,7 +62,7 @@
     "item.appgen.generating_component_16m": "16М МЭ генерирующий компонент",
     "item.appgen.generating_component_64m": "64М МЭ генерирующий компонент",
     "item.appgen.generating_component_256m": "256М МЭ генерирующий компонент",
-    "item.appgen.stack_smelting_card": "Карта массовой плавки",
+    "item.appgen.stack_processing_card": "Карта массовой обработки",
     "item.appgen.crystal_resonance_generator_part": "Кристальный резонирующий генератор",
     "item.appgen.advanced_resonance_generator_part": "Продвинутый резонирующий генератор",
     "item.appgen.spatial_collapse_cell_housing": "Корпус ячейки пространственного коллапса",
