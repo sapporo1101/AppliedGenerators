@@ -70,6 +70,7 @@ public class AGRegistryHandler extends RegistryHandler {
     public AGRegistryHandler(IEventBus modBus) {
         super(AppliedGenerators.MODID, modBus);
 
+        this.items.addAlias(AppliedGenerators.id("stack_smelting_card"), AppliedGenerators.id("stack_processing_card"));
         modBus.addListener(this::onRegisterEvent);
 
         this.cap(AEBaseInvBlockEntity.class, Capabilities.Item.BLOCK, AEBaseInvBlockEntity::getExposedItemHandler);
@@ -165,9 +166,6 @@ public class AGRegistryHandler extends RegistryHandler {
                         } else {
                             o.accept(entry.value());
                         }
-                    }
-                    for (DeferredHolder<Block, ? extends Block> entry : this.blocks.getEntries()) {
-                        o.accept(entry.value());
                     }
                 })
                 .build();
