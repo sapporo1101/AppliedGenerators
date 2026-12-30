@@ -21,19 +21,20 @@ item_ids:
 
 ## FE产能
 
-元件中每个非空气方块提供 **2,000,000 FE** 的基础能量。捕获[简并核心](appgen:ag-intro/degenerate_cores.md)会按方块数量指数倍提升总产能：
+元件中每个普通非空气方块提供 **500,000 FE** 的基础能量，每个[简并核心](appgen:ag-intro/degenerate_cores.md)提供 **1,000,000 FE** 基础能量并按方块数量指数倍提升总产能：
 
-`总FE = 2,000,000 × 方块总数 × 1.05^(电子) × 1.10^(中子) × 1.15^(夸克)`
+`总FE = (500,000 × 普通方块 + 1,000,000 × 简并核心) × 1.05^(电子) × 1.10^(中子) × 1.15^(夸克)`
 
 | 捕获内容 | 总FE（默认） | 每刻FE（默认） |
 |---|---:|---:|
-| 1³ 普通方块 (×1) | 2,000,000 | 834 |
-| 2³ 普通方块 (×8) | 16,000,000 | 6,667 |
-| 2³ <ItemLink id="appgen:electron_degenerate_core" /> (×8) | 23,639,287 | 9,850 |
-| 4³ 普通方块 (×64) | 128,000,000 | 53,334 |
-| 4³ <ItemLink id="appgen:electron_degenerate_core" /> (×64) | 2,906,197,401 | 1,210,916 |
-| 4³ <ItemLink id="appgen:neutron_degenerate_core" /> (×64) | 57,061,320,762 | 23,775,551 |
-| 4³ <ItemLink id="appgen:quark_degenerate_core" /> (×64) | 981,458,074,387 | 408,940,865 |
+| 1³ 普通方块 (×1) | 500,000 | 209 |
+| 1³ <ItemLink id="appgen:electron_degenerate_core" /> (×1) | 1,050,000 | 438 |
+| 2³ 普通方块 (×8) | 4,000,000 | 1,667 |
+| 2³ <ItemLink id="appgen:electron_degenerate_core" /> (×8) | 11,819,644 | 4,925 |
+| 4³ 普通方块 (×64) | 32,000,000 | 13,334 |
+| 4³ <ItemLink id="appgen:electron_degenerate_core" /> (×64) | 1,453,098,701 | 605,458 |
+| 4³ <ItemLink id="appgen:neutron_degenerate_core" /> (×64) | 28,530,660,381 | 11,887,776 |
+| 4³ <ItemLink id="appgen:quark_degenerate_core" /> (×64) | 490,729,037,193 | 204,470,433 |
 
 ## 设置
 

@@ -57,7 +57,8 @@ import java.util.Set;
 
 public class SpatialCollapseGeneratorBlockEntity extends AENetworkedInvBlockEntity implements IGridTickable, IUpgradeableObject, IConfigurableObject, IEnergyExtractor {
     public static final long BURN_TICKS = 2400L;
-    public static final long BASE_FE_PER_BLOCK = 2_000_000L;
+    public static final long BASE_FE_PER_NORMAL_BLOCK = 500_000L;
+    public static final long BASE_FE_PER_CORE_BLOCK = 1_000_000L;
     public static final double EARLY_RELEASE_PER_SPEED_CARD = 0.05;
     private static final Codec<List<BlockState>> BURNING_BLOCKS_CODEC = BlockState.CODEC.listOf();
 
@@ -486,11 +487,14 @@ public class SpatialCollapseGeneratorBlockEntity extends AENetworkedInvBlockEnti
         int total = counts.total();
         if (total <= 0) return 0L;
 
+        int cores = counts.electron() + counts.neutron() + counts.quark();
+        long baseFE = counts.normal() * BASE_FE_PER_NORMAL_BLOCK + cores * BASE_FE_PER_CORE_BLOCK;
+
         double coreMultiplier = Math.pow(AGSingletons.ELECTRON_DEGENERATE_CORE.getExponent(), counts.electron())
                 * Math.pow(AGSingletons.NEUTRON_DEGENERATE_CORE.getExponent(), counts.neutron())
                 * Math.pow(AGSingletons.QUARK_DEGENERATE_CORE.getExponent(), counts.quark());
 
-        return Math.round(BASE_FE_PER_BLOCK * (double) total * coreMultiplier);
+        return Math.round((double) baseFE * coreMultiplier);
     }
 
     public static long calculateBaseFePerTick(long baseTotalFE) {

@@ -23,20 +23,22 @@ Once finished, the empty cell is moved to the output slot and can be reused.
 
 ## FE Generation
 
-Each non-air block captured in the cell provides a base of **2,000,000 FE**. Capturing
-[Degenerate Cores](appgen:ag-intro/degenerate_cores.md) multiplies the total energy exponentially per block:
+Each normal non-air block captured in the cell provides a base of **500,000 FE**, while each
+[Degenerate Core](appgen:ag-intro/degenerate_cores.md) provides **1,000,000 FE** and multiplies the total energy
+exponentially per block:
 
-`Total FE = 2,000,000 × Total Blocks × 1.05^(Electron) × 1.10^(Neutron) × 1.15^(Quark)`
+`Total FE = (500,000 × Normal Blocks + 1,000,000 × Cores) × 1.05^(Electron) × 1.10^(Neutron) × 1.15^(Quark)`
 
 | Captured Contents                                          | Total FE (Default) | FE/t (Default) |
 |------------------------------------------------------------|-------------------:|---------------:|
-| 1³ Normal Block (×1)                                       |          2,000,000 |            834 |
-| 2³ Normal Blocks (×8)                                      |         16,000,000 |          6,667 |
-| 2³ <ItemLink id="appgen:electron_degenerate_core" /> (×8)  |         23,639,287 |          9,850 |
-| 4³ Normal Blocks (×64)                                     |        128,000,000 |         53,334 |
-| 4³ <ItemLink id="appgen:electron_degenerate_core" /> (×64) |      2,906,197,401 |      1,210,916 |
-| 4³ <ItemLink id="appgen:neutron_degenerate_core" /> (×64)  |     57,061,320,762 |     23,775,551 |
-| 4³ <ItemLink id="appgen:quark_degenerate_core" /> (×64)    |    981,458,074,387 |    408,940,865 |
+| 1³ Normal Block (×1)                                       |            500,000 |            209 |
+| 1³ <ItemLink id="appgen:electron_degenerate_core" /> (×1)  |          1,050,000 |            438 |
+| 2³ Normal Blocks (×8)                                      |          4,000,000 |          1,667 |
+| 2³ <ItemLink id="appgen:electron_degenerate_core" /> (×8)  |         11,819,644 |          4,925 |
+| 4³ Normal Blocks (×64)                                     |         32,000,000 |         13,334 |
+| 4³ <ItemLink id="appgen:electron_degenerate_core" /> (×64) |      1,453,098,701 |        605,458 |
+| 4³ <ItemLink id="appgen:neutron_degenerate_core" /> (×64)  |     28,530,660,381 |     11,887,776 |
+| 4³ <ItemLink id="appgen:quark_degenerate_core" /> (×64)    |    490,729,037,193 |    204,470,433 |
 
 ## Settings
 
