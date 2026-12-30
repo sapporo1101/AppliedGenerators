@@ -7,6 +7,7 @@ categories:
   - blocks
   - generators
 item_ids:
+  - appgen:flux_generator_frame
   - appgen:flux_generator_1k
   - appgen:flux_generator_4k
   - appgen:flux_generator_16k
@@ -39,6 +40,8 @@ item_ids:
 </Column>
 
 通量发电机是能永久发电的基础设备。
+
+通量发电机可以直接合成，也可以在合成台或直接对着放置好的<ItemLink id="appgen:flux_generator_frame" />右键安装任意[产能组件](appgen:ag-intro/components.md)。手持其他组件右键已放置的发电机可直接替换，空手潜行右键可拆下组件还原为框架，手持发电机对着空气潜行右键也可直接拆解。
 
 ## FE产能
 

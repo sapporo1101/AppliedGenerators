@@ -33,6 +33,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
+import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.material.Fluids;
 import net.neoforged.neoforge.common.conditions.ModLoadedCondition;
@@ -254,246 +255,50 @@ public class AGRecipeProvider extends RecipeProvider {
                 .define('Q', AEBlocks.QUARTZ_GLASS)
                 .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_64M))
                 .save(recipeOutput, AppliedGenerators.id("crafting/component_256m"));
-        // 1k Singularity Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.SINGULARITY_GENERATOR_1K)
+        // Singularity Generator Frame
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.SINGULARITY_GENERATOR_FRAME)
                 .pattern("IQI")
-                .pattern("GCG")
+                .pattern("G G")
                 .pattern("IOI")
                 .define('I', Items.IRON_INGOT)
                 .define('G', AEBlocks.FLUIX_BLOCK)
                 .define('Q', AEBlocks.QUANTUM_RING)
-                .define('C', AGSingletons.COMPONENT_1K)
                 .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_1K))
-                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_1k"));
-        // 4k Singularity Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.SINGULARITY_GENERATOR_4K)
-                .pattern("IQI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.SINGULARITY_GENERATOR_1K)
-                .define('Q', AEBlocks.QUANTUM_RING)
-                .define('C', AGSingletons.COMPONENT_4K)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_4K))
-                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_4k"));
-        // 16k Singularity Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.SINGULARITY_GENERATOR_16K)
-                .pattern("IQI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.SINGULARITY_GENERATOR_4K)
-                .define('Q', AEBlocks.QUANTUM_RING)
-                .define('C', AGSingletons.COMPONENT_16K)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_16K))
-                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_16k"));
-        // 64k Singularity Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.SINGULARITY_GENERATOR_64K)
-                .pattern("IQI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.SINGULARITY_GENERATOR_16K)
-                .define('Q', AEBlocks.QUANTUM_RING)
-                .define('C', AGSingletons.COMPONENT_64K)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_64K))
-                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_64k"));
-        // 256k Singularity Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.SINGULARITY_GENERATOR_256K)
-                .pattern("IQI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.SINGULARITY_GENERATOR_64K)
-                .define('Q', AEBlocks.QUANTUM_RING)
-                .define('C', AGSingletons.COMPONENT_256K)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_256K))
-                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_256k"));
-        // 1M Singularity Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.SINGULARITY_GENERATOR_1M)
-                .pattern("IQI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.SINGULARITY_GENERATOR_256K)
-                .define('Q', AEBlocks.QUANTUM_RING)
-                .define('C', AGSingletons.COMPONENT_1M)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_1M))
-                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_1m"));
-        // 4M Singularity Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.SINGULARITY_GENERATOR_4M)
-                .pattern("IQI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.SINGULARITY_GENERATOR_1M)
-                .define('Q', AEBlocks.QUANTUM_RING)
-                .define('C', AGSingletons.COMPONENT_4M)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_4M))
-                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_4m"));
-        // 16M Singularity Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.SINGULARITY_GENERATOR_16M)
-                .pattern("IQI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.SINGULARITY_GENERATOR_4M)
-                .define('Q', AEBlocks.QUANTUM_RING)
-                .define('C', AGSingletons.COMPONENT_16M)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_16M))
-                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_16m"));
-        // 64M Singularity Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.SINGULARITY_GENERATOR_64M)
-                .pattern("IQI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.SINGULARITY_GENERATOR_16M)
-                .define('Q', AEBlocks.QUANTUM_RING)
-                .define('C', AGSingletons.COMPONENT_64M)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_64M))
-                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_64m"));
-        // 256M Singularity Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.SINGULARITY_GENERATOR_256M)
-                .pattern("IQI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.SINGULARITY_GENERATOR_64M)
-                .define('Q', AEBlocks.QUANTUM_RING)
-                .define('C', AGSingletons.COMPONENT_256M)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_256M))
-                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_256m"));
-        // 1k Flux Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_GENERATOR_1K)
+                .unlockedBy(HAS_ITEM, has(AEBlocks.QUANTUM_RING))
+                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_frame"));
+        // Singularity Generators (Direct + Assembly + Disassembly)
+        this.addSingularityGenerator(recipeOutput, "1k", AGSingletons.SINGULARITY_GENERATOR_1K, AGSingletons.COMPONENT_1K);
+        this.addSingularityGenerator(recipeOutput, "4k", AGSingletons.SINGULARITY_GENERATOR_4K, AGSingletons.COMPONENT_4K);
+        this.addSingularityGenerator(recipeOutput, "16k", AGSingletons.SINGULARITY_GENERATOR_16K, AGSingletons.COMPONENT_16K);
+        this.addSingularityGenerator(recipeOutput, "64k", AGSingletons.SINGULARITY_GENERATOR_64K, AGSingletons.COMPONENT_64K);
+        this.addSingularityGenerator(recipeOutput, "256k", AGSingletons.SINGULARITY_GENERATOR_256K, AGSingletons.COMPONENT_256K);
+        this.addSingularityGenerator(recipeOutput, "1m", AGSingletons.SINGULARITY_GENERATOR_1M, AGSingletons.COMPONENT_1M);
+        this.addSingularityGenerator(recipeOutput, "4m", AGSingletons.SINGULARITY_GENERATOR_4M, AGSingletons.COMPONENT_4M);
+        this.addSingularityGenerator(recipeOutput, "16m", AGSingletons.SINGULARITY_GENERATOR_16M, AGSingletons.COMPONENT_16M);
+        this.addSingularityGenerator(recipeOutput, "64m", AGSingletons.SINGULARITY_GENERATOR_64M, AGSingletons.COMPONENT_64M);
+        this.addSingularityGenerator(recipeOutput, "256m", AGSingletons.SINGULARITY_GENERATOR_256M, AGSingletons.COMPONENT_256M);
+        // Flux Generator Frame
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_GENERATOR_FRAME)
                 .pattern("IFI")
-                .pattern("GCG")
+                .pattern("G G")
                 .pattern("IOI")
                 .define('I', Items.IRON_INGOT)
                 .define('G', AEBlocks.FLUIX_BLOCK)
                 .define('F', AGSingletons.FLUX_CELL)
-                .define('C', AGSingletons.COMPONENT_1K)
                 .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_1K))
-                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_1k"));
-        // 4k Flux Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_GENERATOR_4K)
-                .pattern("IFI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.FLUX_GENERATOR_1K)
-                .define('F', AGSingletons.FLUX_CELL)
-                .define('C', AGSingletons.COMPONENT_4K)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_4K))
-                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_4k"));
-        // 16k Flux Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_GENERATOR_16K)
-                .pattern("IFI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.FLUX_GENERATOR_4K)
-                .define('F', AGSingletons.FLUX_CELL)
-                .define('C', AGSingletons.COMPONENT_16K)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_16K))
-                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_16k"));
-        // 64k Flux Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_GENERATOR_64K)
-                .pattern("IFI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.FLUX_GENERATOR_16K)
-                .define('F', AGSingletons.FLUX_CELL)
-                .define('C', AGSingletons.COMPONENT_64K)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_64K))
-                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_64k"));
-        // 256k Flux Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_GENERATOR_256K)
-                .pattern("IFI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.FLUX_GENERATOR_64K)
-                .define('F', AGSingletons.FLUX_CELL)
-                .define('C', AGSingletons.COMPONENT_256K)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_256K))
-                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_256k"));
-        // 1M Flux Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_GENERATOR_1M)
-                .pattern("IFI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.FLUX_GENERATOR_256K)
-                .define('F', AGSingletons.FLUX_CELL)
-                .define('C', AGSingletons.COMPONENT_1M)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_1M))
-                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_1m"));
-        // 4M Flux Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_GENERATOR_4M)
-                .pattern("IFI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.FLUX_GENERATOR_1M)
-                .define('F', AGSingletons.FLUX_CELL)
-                .define('C', AGSingletons.COMPONENT_4M)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_4M))
-                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_4m"));
-        // 16M Flux Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_GENERATOR_16M)
-                .pattern("IFI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.FLUX_GENERATOR_4M)
-                .define('F', AGSingletons.FLUX_CELL)
-                .define('C', AGSingletons.COMPONENT_16M)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_16M))
-                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_16m"));
-        // 64M Flux Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_GENERATOR_64M)
-                .pattern("IFI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.FLUX_GENERATOR_16M)
-                .define('F', AGSingletons.FLUX_CELL)
-                .define('C', AGSingletons.COMPONENT_64M)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_64M))
-                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_64m"));
-        // 256M Flux Generator
-        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.FLUX_GENERATOR_256M)
-                .pattern("IFI")
-                .pattern("GCG")
-                .pattern("IOI")
-                .define('I', Items.IRON_INGOT)
-                .define('G', AGSingletons.FLUX_GENERATOR_64M)
-                .define('F', AGSingletons.FLUX_CELL)
-                .define('C', AGSingletons.COMPONENT_256M)
-                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
-                .unlockedBy(HAS_ITEM, has(AGSingletons.COMPONENT_256M))
-                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_256m"));
+                .unlockedBy(HAS_ITEM, has(AGSingletons.FLUX_CELL))
+                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_frame"));
+        // Flux Generators (Direct + Assembly + Disassembly)
+        this.addFluxGenerator(recipeOutput, "1k", AGSingletons.FLUX_GENERATOR_1K, AGSingletons.COMPONENT_1K);
+        this.addFluxGenerator(recipeOutput, "4k", AGSingletons.FLUX_GENERATOR_4K, AGSingletons.COMPONENT_4K);
+        this.addFluxGenerator(recipeOutput, "16k", AGSingletons.FLUX_GENERATOR_16K, AGSingletons.COMPONENT_16K);
+        this.addFluxGenerator(recipeOutput, "64k", AGSingletons.FLUX_GENERATOR_64K, AGSingletons.COMPONENT_64K);
+        this.addFluxGenerator(recipeOutput, "256k", AGSingletons.FLUX_GENERATOR_256K, AGSingletons.COMPONENT_256K);
+        this.addFluxGenerator(recipeOutput, "1m", AGSingletons.FLUX_GENERATOR_1M, AGSingletons.COMPONENT_1M);
+        this.addFluxGenerator(recipeOutput, "4m", AGSingletons.FLUX_GENERATOR_4M, AGSingletons.COMPONENT_4M);
+        this.addFluxGenerator(recipeOutput, "16m", AGSingletons.FLUX_GENERATOR_16M, AGSingletons.COMPONENT_16M);
+        this.addFluxGenerator(recipeOutput, "64m", AGSingletons.FLUX_GENERATOR_64M, AGSingletons.COMPONENT_64M);
+        this.addFluxGenerator(recipeOutput, "256m", AGSingletons.FLUX_GENERATOR_256M, AGSingletons.COMPONENT_256M);
         // Genesis Synthesizer
         ShapedRecipeBuilder.shaped(RecipeCategory.MISC, AGSingletons.GENESIS_SYNTHESIZER)
                 .pattern("IEI")
@@ -1045,11 +850,63 @@ public class AGRecipeProvider extends RecipeProvider {
         this.addCellDisassembly(recipeOutput, "spatial_collapse_cell_4", AGSingletons.SPATIAL_COLLAPSE_CELL_4, AGSingletons.SPATIAL_COLLAPSE_COMPONENT_4);
     }
 
+    private void addSingularityGenerator(RecipeOutput recipeOutput, String tier, ItemLike generator, ItemLike component) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, generator)
+                .pattern("IQI")
+                .pattern("GCG")
+                .pattern("IOI")
+                .define('I', Items.IRON_INGOT)
+                .define('G', AEBlocks.FLUIX_BLOCK)
+                .define('Q', AEBlocks.QUANTUM_RING)
+                .define('C', component)
+                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
+                .unlockedBy(HAS_ITEM, has(component))
+                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_" + tier));
+        ShapelessRecipeBuilder
+                .shapeless(RecipeCategory.MISC, generator)
+                .requires(AGSingletons.SINGULARITY_GENERATOR_FRAME)
+                .requires(component)
+                .unlockedBy(HAS_ITEM, has(component))
+                .save(recipeOutput, AppliedGenerators.id("crafting/singularity_generator_" + tier + "_assembly"));
+        this.addDisassembly(recipeOutput, "generator_disassembly/singularity_generator_" + tier,
+                generator.asItem(),
+                AGSingletons.SINGULARITY_GENERATOR_FRAME.asItem(),
+                component.asItem());
+    }
+
+    private void addFluxGenerator(RecipeOutput recipeOutput, String tier, ItemLike generator, ItemLike component) {
+        ShapedRecipeBuilder.shaped(RecipeCategory.MISC, generator)
+                .pattern("IFI")
+                .pattern("GCG")
+                .pattern("IOI")
+                .define('I', Items.IRON_INGOT)
+                .define('G', AEBlocks.FLUIX_BLOCK)
+                .define('F', AGSingletons.FLUX_CELL)
+                .define('C', component)
+                .define('O', AGSingletons.ORIGINATION_PROCESSOR)
+                .unlockedBy(HAS_ITEM, has(component))
+                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_" + tier));
+        ShapelessRecipeBuilder
+                .shapeless(RecipeCategory.MISC, generator)
+                .requires(AGSingletons.FLUX_GENERATOR_FRAME)
+                .requires(component)
+                .unlockedBy(HAS_ITEM, has(component))
+                .save(recipeOutput, AppliedGenerators.id("crafting/flux_generator_" + tier + "_assembly"));
+        this.addDisassembly(recipeOutput, "generator_disassembly/flux_generator_" + tier,
+                generator.asItem(),
+                AGSingletons.FLUX_GENERATOR_FRAME.asItem(),
+                component.asItem());
+    }
+
     private void addCellDisassembly(RecipeOutput recipeOutput, String name, Item cell, Item component) {
+        this.addDisassembly(recipeOutput, "cell_disassembly/" + name, cell, AGSingletons.SPATIAL_COLLAPSE_CELL_HOUSING, component);
+    }
+
+    private void addDisassembly(RecipeOutput recipeOutput, String path, Item item, Item housing, Item component) {
         recipeOutput.accept(
-                AppliedGenerators.id("cell_disassembly/" + name),
-                new StorageCellDisassemblyRecipe(cell,
-                        List.of(new ItemStack(AGSingletons.SPATIAL_COLLAPSE_CELL_HOUSING), new ItemStack(component))
+                AppliedGenerators.id(path),
+                new StorageCellDisassemblyRecipe(item,
+                        List.of(new ItemStack(housing), new ItemStack(component))
                 ),
                 null
         );

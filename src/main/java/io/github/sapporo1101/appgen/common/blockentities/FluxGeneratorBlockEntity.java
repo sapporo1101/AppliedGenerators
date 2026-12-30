@@ -60,9 +60,16 @@ public abstract class FluxGeneratorBlockEntity extends AENetworkedBlockEntity im
 
     public FluxGeneratorBlockEntity(BlockEntityType<?> blockEntityType, BlockPos pos, BlockState blockState, FluxGeneratorBlock<?> block) {
         super(blockEntityType, pos, blockState);
+        this.isOn = blockState.hasProperty(FluxGeneratorBlock.ACTIVE) && blockState.getValue(FluxGeneratorBlock.ACTIVE);
         this.getMainNode().setIdlePowerUsage(0F).setFlags(GridFlags.REQUIRE_CHANNEL).addService(IGridTickable.class, this);
         this.upgrades = UpgradeInventories.forMachine(block, 4, this::onUpgradeChanged);
         this.configManager = IConfigManager.builder(this::onConfigChanged).registerSetting(AGSettings.ME_EXPORT, YesNo.YES).registerSetting(Settings.REDSTONE_CONTROLLED, RedstoneMode.IGNORE).build();
+    }
+
+    @Override
+    public void onReady() {
+        super.onReady();
+        this.updateBlockEntity(this.shouldUpdateIsOn());
     }
 
     @Override
@@ -194,7 +201,10 @@ public abstract class FluxGeneratorBlockEntity extends AENetworkedBlockEntity im
     }
 
     public boolean shouldUpdateIsOn() {
-        return !this.isOn && this.shouldEnabled() && !this.isPulseMode() || this.isOn && !this.shouldEnabled() && !this.isPulseMode() || !this.isOn && this.pulse > 0 && this.isPulseMode() || this.isOn && this.pulse <= 0 && this.isPulseMode();
+        boolean target = this.shouldEnabled() && !this.isPulseMode() || this.pulse > 0 && this.isPulseMode();
+        boolean stateMatches = this.getBlockState().hasProperty(FluxGeneratorBlock.ACTIVE)
+                && this.getBlockState().getValue(FluxGeneratorBlock.ACTIVE) == target;
+        return this.isOn != target || !stateMatches;
     }
 
     public void updateBlockEntity(boolean condition) {

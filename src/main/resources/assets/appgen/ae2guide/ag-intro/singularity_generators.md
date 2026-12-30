@@ -7,6 +7,7 @@ categories:
   - blocks
   - generators
 item_ids:
+  - appgen:singularity_generator_frame
   - appgen:singularity_generator_1k
   - appgen:singularity_generator_4k
   - appgen:singularity_generator_16k
@@ -40,6 +41,12 @@ item_ids:
 
 The Singularity Generators are powerful devices that can generate Forge Energy by
 consuming a <ItemLink id="ae2:singularity" />.
+
+You can craft a generator directly or combine a <ItemLink id="appgen:singularity_generator_frame" /> with any
+[Generating Component](appgen:ag-intro/components.md) in a crafting grid or by right-clicking a placed frame.
+Right-clicking a placed generator with another component swaps it in place, and sneaking while right-clicking with an
+empty hand detaches the component back into a frame. You can also sneak and right-click in the air while holding a
+generator to disassemble it.
 
 ## FE Generation
 

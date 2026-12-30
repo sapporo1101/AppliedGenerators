@@ -5,6 +5,7 @@ import appeng.api.inventories.ISegmentedInventory;
 import appeng.api.inventories.InternalInventory;
 import appeng.api.networking.GridFlags;
 import appeng.api.networking.IGridNode;
+import appeng.api.networking.IGridNodeListener;
 import appeng.api.networking.ticking.IGridTickable;
 import appeng.api.networking.ticking.TickRateModulation;
 import appeng.api.networking.ticking.TickingRequest;
@@ -65,11 +66,30 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
 
     public SingularityGeneratorBlockEntity(BlockEntityType<?> blockEntityType, BlockPos pos, BlockState blockState, SingularityGeneratorBlock<?> block) {
         super(blockEntityType, pos, blockState);
+        this.isOn = blockState.hasProperty(SingularityGeneratorBlock.ACTIVE) && blockState.getValue(SingularityGeneratorBlock.ACTIVE);
         this.getMainNode().setIdlePowerUsage(0F).setFlags(GridFlags.REQUIRE_CHANNEL).addService(IGridTickable.class, this);
         this.upgrades = UpgradeInventories.forMachine(block, 4, this::upgradeSetChanged);
         this.configManager = IConfigManager.builder(this::onConfigChanged).registerSetting(AGSettings.ME_EXPORT, YesNo.YES).build();
 
         this.generatableFE = 0;
+    }
+
+    @Override
+    public void onReady() {
+        super.onReady();
+        if (this.getGeneratableFE() <= 0 && !this.canEatFuel()) {
+            this.updateActiveState(false);
+        }
+    }
+
+    @Override
+    public void onMainNodeStateChanged(IGridNodeListener.State reason) {
+        if (this.getGeneratableFE() > 0 || this.canEatFuel()) {
+            this.getMainNode().ifPresent((grid, node) -> grid.getTickManager().wakeDevice(node));
+        } else {
+            this.lastGeneratePerTick = 0;
+            this.updateActiveState(false);
+        }
     }
 
     abstract long getBaseGeneratePerTick();
@@ -157,9 +177,11 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
     }
 
     public void onChangeInventory(AppEngInternalInventory inv, int slot) {
-        this.updateBlockEntity(this.shouldUpdateIsOn());
-        if (this.getGeneratableFE() <= 0 && this.canEatFuel()) {
+        if (this.getGeneratableFE() > 0 || this.canEatFuel()) {
             this.getMainNode().ifPresent((grid, node) -> grid.getTickManager().wakeDevice(node));
+        } else {
+            this.lastGeneratePerTick = 0;
+            this.updateActiveState(false);
         }
     }
 
@@ -172,6 +194,8 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
             if (this.getGeneratableFE() > 0 || this.canEatFuel()) {
                 grid.getTickManager().wakeDevice(node);
             } else {
+                this.lastGeneratePerTick = 0;
+                this.updateActiveState(false);
                 grid.getTickManager().sleepDevice(node);
             }
         });
@@ -210,6 +234,9 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
         if (this.getGeneratableFE() <= 0) {
             this.charge();
         }
+        if (this.getGeneratableFE() <= 0) {
+            this.updateActiveState(false);
+        }
 
         return new TickingRequest(TickRates.VibrationChamber, this.getGeneratableFE() <= 0);
     }
@@ -217,18 +244,32 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
     public TickRateModulation tickingRequest(IGridNode node, int ticksSinceLastCall) {
         if (this.getGeneratableFE() <= 0) {
             this.charge();
-            this.lastGeneratePerTick = 0;
-            if (this.getGeneratableFE() > 0) {
-                return TickRateModulation.URGENT;
-            } else {
+            if (this.getGeneratableFE() <= 0) {
+                this.lastGeneratePerTick = 0;
+                this.updateActiveState(false);
                 return TickRateModulation.SLEEP;
             }
-        } else {
-            long newFE = Math.min((long) ticksSinceLastCall * this.getGeneratePerTick(), this.getGeneratableFE());
-            long sent = this.configManager.getSetting(AGSettings.ME_EXPORT) == YesNo.YES ? this.sendFEToNetwork(newFE) : this.sendFEToAdjacentBlock(newFE);
-            this.lastGeneratePerTick = sent / (double) ticksSinceLastCall;
-            return sent > 0 ? TickRateModulation.FASTER : TickRateModulation.SLOWER;
         }
+
+        long newFE = Math.min((long) ticksSinceLastCall * this.getGeneratePerTick(), this.getGeneratableFE());
+        long sent = this.configManager.getSetting(AGSettings.ME_EXPORT) == YesNo.YES
+                ? this.sendFEToNetwork(newFE)
+                : this.sendFEToAdjacentBlock(newFE);
+        this.lastGeneratePerTick = sent / (double) ticksSinceLastCall;
+
+        if (this.getGeneratableFE() <= 0) {
+            this.charge();
+        }
+
+        boolean hasFuel = this.getGeneratableFE() > 0;
+        if (!hasFuel) {
+            this.lastGeneratePerTick = 0;
+            this.updateActiveState(false);
+            return TickRateModulation.SLEEP;
+        }
+
+        this.updateActiveState(sent > 0);
+        return sent > 0 ? TickRateModulation.FASTER : TickRateModulation.SLOWER;
     }
 
     private void charge() {
@@ -250,18 +291,17 @@ public abstract class SingularityGeneratorBlockEntity extends AENetworkedInvBloc
         if (this.getGeneratableFE() > 0) {
             this.getMainNode().ifPresent((grid, node) -> grid.getTickManager().wakeDevice(node));
         }
-
-        this.updateBlockEntity(this.shouldUpdateIsOn());
     }
 
-    public boolean shouldUpdateIsOn() {
-        return !this.isOn && (this.getGeneratableFE() > 0 || this.canEatFuel()) || this.isOn && this.getGeneratableFE() <= 0 && !this.canEatFuel();
-    }
-
-    public void updateBlockEntity(boolean condition) {
-        if (!condition) return;
-        this.markForUpdate();
-        if (this.hasLevel()) {
+    private void updateActiveState(boolean active) {
+        boolean stateMatches = this.getBlockState().hasProperty(SingularityGeneratorBlock.ACTIVE)
+                && this.getBlockState().getValue(SingularityGeneratorBlock.ACTIVE) == active;
+        if (this.isOn == active && stateMatches) {
+            return;
+        }
+        this.isOn = active;
+        if (this.level != null && !this.notLoaded()) {
+            this.markForUpdate();
             Platform.notifyBlocksOfNeighbors(this.level, this.worldPosition);
         }
     }
