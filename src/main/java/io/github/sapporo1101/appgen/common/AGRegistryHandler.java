@@ -81,6 +81,7 @@ public class AGRegistryHandler extends RegistryHandler {
 
     @Override
     public void runRegister() {
+        BuiltInRegistries.ITEM.addAlias(AppliedGenerators.id("stack_smelting_card"), AppliedGenerators.id("stack_processing_card"));
         super.runRegister();
         this.onRegisterContainer();
         this.onRegisterRecipe();
