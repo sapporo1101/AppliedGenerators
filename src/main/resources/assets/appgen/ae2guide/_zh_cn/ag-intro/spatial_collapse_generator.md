@@ -50,6 +50,11 @@ item_ids:
 -   <ItemLink id="ae2:speed_card" /> 缩短5%的空元件回收时间，最多缩短10%（即原回收时间的90%）。
 -   <ItemLink id="ae2:redstone_card" /> 允许通过红石信号控制空间坍缩发电机。高/低电平模式下未满足信号条件时会暂停发电。脉冲模式下收到信号后开始处理下一个元件并持续运行直至完成。
 
+## 示例布局
+
+-   [空间坍缩发电机自动化](appgen:ag-intro/spatial_collapse_automation.md)
+-   [使用产出的FE](appgen:ag-intro/using_fe.md)
+
 ## 配方
 
 <RecipeFor id="appgen:spatial_collapse_generator" />

@@ -10,8 +10,6 @@ import appeng.api.networking.IGridNode;
 import appeng.api.networking.ticking.IGridTickable;
 import appeng.api.networking.ticking.TickRateModulation;
 import appeng.api.networking.ticking.TickingRequest;
-import appeng.api.orientation.BlockOrientation;
-import appeng.api.orientation.RelativeSide;
 import appeng.api.upgrades.IUpgradeInventory;
 import appeng.api.upgrades.IUpgradeableObject;
 import appeng.api.upgrades.UpgradeInventories;
@@ -50,7 +48,6 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.EnumSet;
 import java.util.List;
 import java.util.Set;
 
@@ -95,11 +92,6 @@ public class SpatialCollapseGeneratorBlockEntity extends AENetworkedInvBlockEnti
     public void onReady() {
         super.onReady();
         this.updateBlockEntity(this.shouldUpdateIsOn());
-    }
-
-    @Override
-    public Set<Direction> getGridConnectableSides(BlockOrientation orientation) {
-        return orientation.getSides(EnumSet.of(RelativeSide.TOP, RelativeSide.BOTTOM));
     }
 
     public AECableType getCableConnectionType(Direction dir) {

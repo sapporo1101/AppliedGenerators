@@ -74,6 +74,11 @@ item_ids:
 -   <ItemLink id="ae2:speed_card" /> 提升5%的产能速率，最多提升15%（即原速率的115%）。
 -   <ItemLink id="ae2:energy_card" /> 提升10%的产能效率，最多提升30%（即原效率的130%）。
 
+## 示例布局
+
+-   [奇点发电机自动化](appgen:ag-intro/singularity_automation.md)
+-   [使用产出的FE](appgen:ag-intro/using_fe.md)
+
 ## 配方
 
 ### 框架

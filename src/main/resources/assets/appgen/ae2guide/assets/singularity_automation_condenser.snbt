@@ -1,0 +1,22 @@
+{
+    DataVersion: 4790,
+    size: [3, 3, 1],
+    data: [
+        {pos: [0, 0, 0], state: "appgen:singularity_generator_4k{active:true,facing:north,spin:0}", nbt: {generatableFE: 3200600L, id: "appgen:singularity_generator_4k", inv: {}, me_export: "YES", output_side: [], proxy: {p: -1}, upgrades: [], visual: {}}},
+        {pos: [1, 0, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:fluix_smart_cable", visual: {channelsEast: 3, channelsUp: 3, channelsWest: 3, connections: ["up", "west", "east"], missingChannel: 0b, powered: 1b}}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [2, 0, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:fluix_smart_cable", visual: {channelsEast: 3, channelsUp: 3, channelsWest: 3, connections: ["up", "west", "east"], missingChannel: 0b, powered: 1b}}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [0, 1, 0], state: "minecraft:hopper{enabled:true,facing:down}", nbt: {Items: [], TransferCooldown: 0, id: "minecraft:hopper"}},
+        {pos: [1, 1, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:fluix_smart_cable", visual: {channelsDown: 3, channelsEast: 3, channelsUp: 3, connections: ["down", "up", "east"], missingChannel: 0b, powered: 1b}}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [2, 1, 0], state: "ae2:drive{facing:north,spin:0}", nbt: {id: "ae2:drive", inv: {item0: {components: {"ae2:storage_cell_inv": [{"#": 1427904L, "#t": "ae2:i", id: "minecraft:cobblestone"}]}, count: 1, id: "ae2:item_storage_cell_256k"}, item1: {components: {"appflux:fe_energy": 799400L}, count: 1, id: "appflux:fe_1k_cell"}}, priority: 0, proxy: {p: -1}, visual: {cell0: {id: "ae2:item_storage_cell_256k", state: "not_empty"}, cell1: {id: "appflux:fe_1k_cell", state: "not_empty"}, online: 1b}}},
+        {pos: [0, 2, 0], state: "ae2:condenser", nbt: {condenser_output: "SINGULARITY", id: "ae2:condenser", inv: {item2: {count: 1, id: "ae2:cell_component_64k"}}, storedPower: 216096.0d, visual: {}}},
+        {pos: [1, 2, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:fluix_smart_cable", visual: {channelsDown: 3, connections: ["down"], missingChannel: 0b, powered: 1b}}, hasRedstone: 1, id: "ae2:cable_bus", visual: {}, west: {config: [{"#": 0L, "#t": "ae2:i", id: "minecraft:cobblestone"}], craft_only: "NO", fuzzy_mode: "IGNORE_ALL", gn: {p: -1}, id: "ae2:export_bus", nextSlot: 0, redstone_controlled: "IGNORE", scheduling_mode: "DEFAULT", upgrades: [{Slot: 0, count: 1, id: "ae2:speed_card"}, {Slot: 1, count: 1, id: "ae2:speed_card"}, {Slot: 2, count: 1, id: "ae2:speed_card"}, {Slot: 3, count: 1, id: "ae2:speed_card"}], visual: {missingChannel: 0b, powered: 1b}}}}
+    ],
+    entities: [],
+    palette: [
+        "appgen:singularity_generator_4k{active:true,facing:north,spin:0}",
+        "ae2:cable_bus{light_level:0,waterlogged:false}",
+        "minecraft:hopper{enabled:true,facing:down}",
+        "ae2:drive{facing:north,spin:0}",
+        "ae2:condenser"
+    ]
+}

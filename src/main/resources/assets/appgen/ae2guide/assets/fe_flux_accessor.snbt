@@ -1,0 +1,21 @@
+{
+    DataVersion: 4790,
+    size: [5, 2, 1],
+    data: [
+        {pos: [0, 0, 0], state: "appgen:flux_generator_64k{active:true,facing:north,spin:0}", nbt: {id: "appgen:flux_generator_64k", me_export: "YES", output_side: [], proxy: {p: -1}, redstone_controlled: "IGNORE", upgrades: [], visual: {}}},
+        {pos: [1, 0, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:fluix_smart_cable", visual: {channelsEast: 5, channelsUp: 5, channelsWest: 5, connections: ["up", "west", "east"], missingChannel: 0b, powered: 1b}}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [2, 0, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:fluix_smart_cable", visual: {channelsEast: 5, channelsWest: 5, connections: ["west", "east"], missingChannel: 0b, powered: 1b}}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [3, 0, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {p: -1}, id: "ae2:fluix_smart_cable", visual: {channelsWest: 5, connections: ["west"], missingChannel: 0b, powered: 1b}}, east: {fast: 0b, gn: {p: -1}, id: "appflux:part_flux_accessor", io_mode: "both", visual: {missingChannel: 0b, powered: 1b}}, hasRedstone: 2, id: "ae2:cable_bus", up: {fast: 0b, gn: {p: -1}, id: "appflux:part_flux_accessor", io_mode: "both", visual: {missingChannel: 0b, powered: 1b}}, visual: {}}},
+        {pos: [4, 0, 0], state: "ae2:inscriber{facing:north,spin:0,waterlogged:false}", nbt: {auto_export: "NO", id: "ae2:inscriber", inscriber_input_capacity: "SIXTY_FOUR", inscriber_separate_sides: "NO", internalCurrentPower: 1600.0d, inv: {}, proxy: {p: -1}, upgrades: [], visual: {smash: 0b}}},
+        {pos: [1, 1, 0], state: "ae2:drive{facing:north,spin:0}", nbt: {id: "ae2:drive", inv: {item0: {count: 1, id: "appflux:fe_1k_cell"}}, priority: 0, proxy: {p: -1}, visual: {cell0: {id: "appflux:fe_1k_cell", state: "empty"}, online: 1b}}},
+        {pos: [3, 1, 0], state: "appgen:smelter{facing:north,spin:0,working:false}", nbt: {auto_export: "NO", has_smelting_work: 0b, id: "appgen:smelter", internalCurrentPower: 10000.0d, inv: {}, max_smelting_progress: 0, output_side: [], proxy: {p: -1}, smelting_progress: 0, upgrades: [], visual: {}}}
+    ],
+    entities: [],
+    palette: [
+        "appgen:flux_generator_64k{active:true,facing:north,spin:0}",
+        "ae2:cable_bus{light_level:0,waterlogged:false}",
+        "ae2:inscriber{facing:north,spin:0,waterlogged:false}",
+        "ae2:drive{facing:north,spin:0}",
+        "appgen:smelter{facing:north,spin:0,working:false}"
+    ]
+}

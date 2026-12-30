@@ -1,0 +1,17 @@
+{
+    DataVersion: 4790,
+    size: [4, 1, 1],
+    data: [
+        {pos: [0, 0, 0], state: "appgen:flux_generator_64k{active:true,facing:north,spin:0}", nbt: {id: "appgen:flux_generator_64k", me_export: "NO", output_side: [{side: "east"}], proxy: {e: 25.0d, p: -1}, redstone_controlled: "IGNORE", upgrades: [], visual: {}}},
+        {pos: [1, 0, 0], state: "ae2:energy_acceptor", nbt: {id: "ae2:energy_acceptor", internalCurrentPower: 0.0d, proxy: {e: 25.0d, p: -1}, visual: {}}},
+        {pos: [2, 0, 0], state: "ae2:energy_cell{fullness:2}", nbt: {id: "ae2:energy_cell", internalCurrentPower: 136835.0d, neighborChangePending: 0b, proxy: {e: 25.0d, p: -1}, visual: {}}},
+        {pos: [3, 0, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {e: 25.0d, p: -1}, id: "ae2:fluix_smart_cable", visual: {channelsEast: 1, channelsWest: 1, connections: ["west", "east"], missingChannel: 0b, powered: 1b}}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}}
+    ],
+    entities: [],
+    palette: [
+        "appgen:flux_generator_64k{active:true,facing:north,spin:0}",
+        "ae2:energy_acceptor",
+        "ae2:energy_cell{fullness:2}",
+        "ae2:cable_bus{light_level:0,waterlogged:false}"
+    ]
+}

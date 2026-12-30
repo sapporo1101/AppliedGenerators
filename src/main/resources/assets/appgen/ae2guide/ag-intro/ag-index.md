@@ -11,6 +11,10 @@ various methods.
 
 [Applied Generators GitHub](https://github.com/sapporo1101/AppliedGenerators)
 
+## Example Setups
+
+<SubPages id="ag-intro/example_setups.md" />
+
 ## Blocks
 
 <CategoryIndex category="blocks"></CategoryIndex>

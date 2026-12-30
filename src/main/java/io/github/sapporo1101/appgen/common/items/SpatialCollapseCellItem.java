@@ -212,6 +212,7 @@ public abstract class SpatialCollapseCellItem extends AEBaseItem implements ISpa
 
         for (int i = 0; i < swapPositions.size(); i++) {
             level.updateNeighborsAt(swapPositions.get(i), toPlaceList.get(i).getBlock());
+            toPlaceList.get(i).updateNeighbourShapes(level, swapPositions.get(i), Block.UPDATE_CLIENTS);
         }
 
         if (hasNewNonAir) {

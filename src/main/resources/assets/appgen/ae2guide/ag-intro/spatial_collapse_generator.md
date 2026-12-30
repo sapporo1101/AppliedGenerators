@@ -54,6 +54,11 @@ The Spatial Collapse Generator supports the following [upgrades](ae2:items-block
 -   <ItemLink id="ae2:speed_card" /> reduces the empty cell release time of the Spatial Collapse Generator by -5%, for a max of -10%, or 90% of the base release time.
 -   <ItemLink id="ae2:redstone_card" /> allows the Spatial Collapse Generator to be controlled by redstone signals. In High/Low mode, generation pauses when the signal condition is not met. In Pulse mode, a signal starts the next cell and lets it run to completion.
 
+## Example Setups
+
+-   [Spatial Collapse Generator Automation](appgen:ag-intro/spatial_collapse_automation.md)
+-   [Using the Generated FE](appgen:ag-intro/using_fe.md)
+
 ## Recipe
 
 <RecipeFor id="appgen:spatial_collapse_generator" />
