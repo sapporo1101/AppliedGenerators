@@ -14,3 +14,7 @@ item_ids:
 <BlockImage id="appgen:ignix_block" scale="8" />
 
 A storage block for <ItemLink id="appgen:ignix_crystal" />.
+
+## Recipe
+
+<RecipeFor id="appgen:ignix_block" />

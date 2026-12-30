@@ -26,6 +26,10 @@ item_ids:
 
 ## 配方
 
-<RecipeFor id="appgen:advanced_resonance_generator" />
+<Row>
+  <Recipe id="appgen:crafting/advanced_resonance_generator" />
 
-<RecipeFor id="appgen:advanced_resonance_generator_part" />
+  <Recipe id="appgen:crafting/advanced_resonance_generator_part" />
+
+  <Recipe id="appgen:crafting/advanced_resonance_generator_alt" />
+</Row>

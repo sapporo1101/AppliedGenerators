@@ -20,6 +20,8 @@ A cable part variant of the <ItemLink id="ae2:crystal_resonance_generator" /> th
 
 ## Recipes
 
-<RecipeFor id="appgen:crystal_resonance_generator_part" />
+<Row>
+  <RecipeFor id="appgen:crystal_resonance_generator_part" />
 
-<Recipe id="appgen:crafting/crystal_resonance_generator_alt" />
+  <Recipe id="appgen:crafting/crystal_resonance_generator_alt" />
+</Row>

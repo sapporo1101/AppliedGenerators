@@ -14,3 +14,7 @@ item_ids:
 <BlockImage id="appgen:ignix_block" scale="8" />
 
 <ItemLink id="appgen:ignix_crystal" /> 的存储方块。
+
+## 配方
+
+<RecipeFor id="appgen:ignix_block" />

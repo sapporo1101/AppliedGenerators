@@ -58,8 +58,18 @@ Higher-tier Spatial Collapse Components are synthesized in the
 
 <RecipeFor id="appgen:spatial_collapse_cell_housing" />
 
-<RecipeFor id="appgen:spatial_collapse_cell_1" />
+<Row>
+  <Recipe id="appgen:crafting/spatial_collapse_cell_1" />
 
-<RecipeFor id="appgen:spatial_collapse_cell_2" />
+  <Recipe id="appgen:crafting/spatial_collapse_cell_2" />
 
-<RecipeFor id="appgen:spatial_collapse_cell_4" />
+  <Recipe id="appgen:crafting/spatial_collapse_cell_4" />
+</Row>
+
+<Row>
+  <Recipe id="appgen:crafting/spatial_collapse_cell_1_storage" />
+
+  <Recipe id="appgen:crafting/spatial_collapse_cell_2_storage" />
+
+  <Recipe id="appgen:crafting/spatial_collapse_cell_4_storage" />
+</Row>

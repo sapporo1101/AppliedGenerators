@@ -17,3 +17,7 @@ item_ids:
 crystalline structure, serving as both power source and creation catalyst for numerous applications."*
 
 One of the primary ingredients for Applied Generators blocks and items.
+
+## Recipe
+
+<Recipe id="appgen:crafting/ember_crystal" />

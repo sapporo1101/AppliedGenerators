@@ -25,3 +25,7 @@ The Genesis Synthesizer can send the outputs to adjacent storage blocks.
 The Genesis Synthesizer supports the following [upgrades](ae2:items-blocks-machines/upgrade_cards.md):
 
 -   <ItemLink id="ae2:speed_card" /> multiplies the processing speed of the Genesis Synthesizer by 2, for a max of 1600% of the base generation speed.
+
+## Recipe
+
+<RecipeFor id="appgen:genesis_synthesizer" />

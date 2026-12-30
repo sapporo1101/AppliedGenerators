@@ -15,3 +15,7 @@ item_ids:
 
 用于发电的水晶。将 <ItemLink id="appgen:ember_crystal_charged" />、<ItemLink id="minecraft:redstone" /> 和
 <ItemLink id="minecraft:quartz" /> 投入熔岩中即可合成 2 个。
+
+## 配方
+
+<Recipe id="appgen:crafting/ignix_crystal" />

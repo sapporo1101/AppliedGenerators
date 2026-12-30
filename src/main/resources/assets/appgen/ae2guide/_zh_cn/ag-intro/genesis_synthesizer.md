@@ -25,4 +25,7 @@ item_ids:
 起源装配器支持以下[升级](ae2:items-blocks-machines/upgrade_cards.md)：
 
 -   <ItemLink id="ae2:speed_card" /> 使起源装配器的处理速度翻倍，最高为初始速度的1600%。
--   <ItemLink id="ae2:speed_card" /> 使起源装配器的处理速度翻倍，最高为初始速度的1600%。
+
+## 配方
+
+<RecipeFor id="appgen:genesis_synthesizer" />
