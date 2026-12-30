@@ -42,7 +42,7 @@ public class FluxGeneratorScreen extends UpgradeableScreen<FluxGeneratorMenu> {
         if (this.getMenu().getHost() != null) {
             switchToScreen(new OutputSideConfig<>(
                     this,
-                    new ItemStack(AGSingletons.SINGULARITY_GENERATOR_1K),
+                    new ItemStack(AGSingletons.FLUX_GENERATOR_1K),
                     this.getMenu().getHost(),
                     this.getMenu().getOutputSides(),
                     (side, value) -> AGNetworkHandler.INSTANCE.sendToServer(new CAGGenericPacket("set_side", side.getName(), value)))
