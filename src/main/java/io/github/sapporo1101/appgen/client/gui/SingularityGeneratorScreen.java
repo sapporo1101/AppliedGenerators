@@ -14,8 +14,10 @@ import io.github.sapporo1101.appgen.menu.SingularityGeneratorMenu;
 import io.github.sapporo1101.appgen.network.AGNetworkHandler;
 import io.github.sapporo1101.appgen.network.packet.CAGGenericPacket;
 import io.github.sapporo1101.appgen.util.CommaSeparator;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 public class SingularityGeneratorScreen extends UpgradeableScreen<SingularityGeneratorMenu> {
@@ -44,6 +46,14 @@ public class SingularityGeneratorScreen extends UpgradeableScreen<SingularityGen
                     (side, value) -> AGNetworkHandler.INSTANCE.sendToServer(new CAGGenericPacket("set_side", side.getName(), value)))
             );
         }
+    }
+
+    @Override
+    public void renderSlot(GuiGraphics guiGraphics, Slot s) {
+        if (s == this.menu.singularitySlot && !s.hasItem()) {
+            AGIcon.BACKGROUND_SINGULARITY.getBlitter().dest(s.x, s.y).blit(guiGraphics);
+        }
+        super.renderSlot(guiGraphics, s);
     }
 
     @Override

@@ -36,6 +36,8 @@ public class SingularityGeneratorMenu extends UpgradeableMenu<SingularityGenerat
     @GuiSync(9)
     public DirectionSet outputSides = new DirectionSet(new ArrayList<>());
 
+    public final AppEngSlot singularitySlot;
+
     private final ActionMap actions = ActionMap.create();
 
     public static final MenuType<SingularityGeneratorMenu> TYPE = MenuTypeBuilder
@@ -44,7 +46,8 @@ public class SingularityGeneratorMenu extends UpgradeableMenu<SingularityGenerat
 
     public SingularityGeneratorMenu(int id, Inventory playerInventory, SingularityGeneratorBlockEntity host) {
         super(TYPE, id, playerInventory, host);
-        this.addSlot(new AppEngSlot(host.getInternalInventory(), 0), SlotSemantics.MACHINE_INPUT);
+        this.singularitySlot = new AppEngSlot(host.getInternalInventory(), 0);
+        this.addSlot(this.singularitySlot, SlotSemantics.MACHINE_INPUT);
         this.actions.put("set_side", o -> this.setOutputSide(o.get(0), o.get(1)));
     }
 
