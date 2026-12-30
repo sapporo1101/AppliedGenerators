@@ -1,8 +1,11 @@
 {
     "parent": "appgen:block/singularity_generators/template",
     "textures": {
-        "quantum_light": "appgen:block/utils/transparent",
-        "overlay": "appgen:block/utils/transparent",
-        "overlay_on": "appgen:block/utils/transparent"
+        "front": "appgen:block/singularity_generators/frame_front",
+        "side": "appgen:block/singularity_generators/frame_side",
+        "top": "appgen:block/singularity_generators/frame_top",
+        "front_on": "appgen:block/utils/transparent",
+        "side_on": "appgen:block/utils/transparent",
+        "top_on": "appgen:block/utils/transparent"
     }
 }

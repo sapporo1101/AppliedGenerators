@@ -1,8 +1,11 @@
 {
     "parent": "appgen:block/singularity_generators/template",
     "textures": {
-        "quantum_light": "ae2:block/quantum_ring_light",
-        "overlay": "appgen:block/generators/64k_front_overlay",
-        "overlay_on": "appgen:block/generators/64k_front_overlay_on"
+        "front": "appgen:block/singularity_generators/64k_front",
+        "side": "appgen:block/singularity_generators/64k_side",
+        "top": "appgen:block/singularity_generators/64k_top",
+        "front_on": "appgen:block/singularity_generators/64k_front_on",
+        "side_on": "appgen:block/singularity_generators/64k_side_on",
+        "top_on": "appgen:block/singularity_generators/64k_top_on"
     }
 }
