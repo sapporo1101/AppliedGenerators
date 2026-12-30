@@ -82,6 +82,10 @@ The Flux Generators support the following [upgrades](ae2:items-blocks-machines/u
 (Note: Pulse-mode Flux Generators don't always produce energy on every pulse. If the pulses are fast
 enough, they generate energy all at once.)
 
+## Example Setups
+
+-   [Using the Generated FE](appgen:ag-intro/using_fe.md)
+
 ## Recipes
 
 ### Frame

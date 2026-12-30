@@ -80,6 +80,11 @@ The Singularity Generators support the following [upgrades](ae2:items-blocks-mac
 -   <ItemLink id="ae2:speed_card" /> increases the generation speed of the Singularity Generator by +5%, for a max of +15%, or 115% of the base generation speed.
 -   <ItemLink id="ae2:energy_card" /> increases the FE generation per singularity by +10%, for a max of +30%, or 130% of the base FE generation.
 
+## Example Setups
+
+-   [Singularity Generator Automation](appgen:ag-intro/singularity_automation.md)
+-   [Using the Generated FE](appgen:ag-intro/using_fe.md)
+
 ## Recipes
 
 ### Frame

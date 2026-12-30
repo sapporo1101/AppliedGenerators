@@ -11,6 +11,10 @@ navigation:
 
 [应用发电机 GitHub](https://github.com/sapporo1101/AppliedGenerators)
 
+## 示例布局
+
+<SubPages id="ag-intro/example_setups.md" />
+
 ## 方块
 
 <CategoryIndex category="blocks"></CategoryIndex>

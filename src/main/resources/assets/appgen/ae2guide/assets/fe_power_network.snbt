@@ -1,0 +1,23 @@
+{
+    DataVersion: 3955,
+    size: [5, 2, 1],
+    data: [
+        {pos: [0, 0, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {e: 25.0d, p: -1}, id: "ae2:fluix_smart_cable", visual: {channelsEast: 3, connections: ["east"], missingChannel: 0b, powered: 1b}}, hasRedstone: 2, id: "ae2:cable_bus", up: {fast: 0b, gn: {e: 25.0d, p: -1}, id: "appflux:part_flux_accessor", visual: {missingChannel: 0b, powered: 1b}}, visual: {}}},
+        {pos: [1, 0, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {e: 25.0d, p: -1}, id: "ae2:fluix_smart_cable", visual: {channelsEast: 3, channelsUp: 3, channelsWest: 3, connections: ["up", "west", "east"], missingChannel: 0b, powered: 1b}}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [2, 0, 0], state: "ae2:cable_bus{light_level:0,waterlogged:false}", nbt: {cable: {gn: {e: 25.0d, p: -1}, id: "ae2:fluix_smart_cable", visual: {channelsEast: 3, channelsUp: 3, channelsWest: 3, connections: ["up", "west", "east"], missingChannel: 0b, powered: 1b}}, hasRedstone: 2, id: "ae2:cable_bus", visual: {}}},
+        {pos: [3, 0, 0], state: "ae2:energy_cell{fullness:4}", nbt: {id: "ae2:energy_cell", internalCurrentPower: 199996.0d, neighborChangePending: 1b, proxy: {e: 25.0d, p: -1}, visual: {}}},
+        {pos: [4, 0, 0], state: "appgen:flux_generator_64k{active:true,facing:north,spin:0}", nbt: {id: "appgen:flux_generator_64k", me_export: "YES", output_side: [], proxy: {e: 25.0d, p: -1}, redstone_controlled: "IGNORE", upgrades: [], visual: {}}},
+        {pos: [0, 1, 0], state: "appgen:flux_cell{fullness:0}", nbt: {fe_inv: [{"#": 1048569L, "#t": "appflux:flux", type: "FE"}, {"#": 1048576L, "#t": "appflux:flux", type: "FE"}, {"#": 50033L, "#t": "appflux:flux", type: "FE"}], id: "appgen:flux_cell", output_side: ["east"], visual: {}}},
+        {pos: [1, 1, 0], state: "ae2:energy_acceptor", nbt: {id: "ae2:energy_acceptor", internalCurrentPower: 0.0d, proxy: {e: 25.0d, p: -1}, visual: {}}},
+        {pos: [2, 1, 0], state: "ae2:drive{facing:north,spin:0}", nbt: {id: "ae2:drive", inv: {item0: {count: 1, id: "appflux:fe_1k_cell"}}, priority: 0, proxy: {e: 25.0d, p: -1}, visual: {cell0: {id: "appflux:fe_1k_cell", state: "empty"}, online: 1b}}}
+    ],
+    entities: [],
+    palette: [
+        "ae2:cable_bus{light_level:0,waterlogged:false}",
+        "ae2:energy_cell{fullness:4}",
+        "appgen:flux_generator_64k{active:true,facing:north,spin:0}",
+        "appgen:flux_cell{fullness:0}",
+        "ae2:energy_acceptor",
+        "ae2:drive{facing:north,spin:0}"
+    ]
+}
