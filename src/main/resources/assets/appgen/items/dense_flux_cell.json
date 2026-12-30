@@ -1,6 +1,40 @@
 {
     "model": {
-        "type": "minecraft:model",
-        "model": "appgen:item/dense_flux_cell"
+        "type": "minecraft:range_dispatch",
+        "property": "appgen:flux_fill_level",
+        "fallback": {
+            "type": "minecraft:model",
+            "model": "appgen:block/flux_cells/dense_0"
+        },
+        "entries": [
+            {
+                "threshold": 0.25,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "appgen:block/flux_cells/dense_1"
+                }
+            },
+            {
+                "threshold": 0.5,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "appgen:block/flux_cells/dense_2"
+                }
+            },
+            {
+                "threshold": 0.75,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "appgen:block/flux_cells/dense_3"
+                }
+            },
+            {
+                "threshold": 0.99,
+                "model": {
+                    "type": "minecraft:model",
+                    "model": "appgen:block/flux_cells/dense_4"
+                }
+            }
+        ]
     }
 }

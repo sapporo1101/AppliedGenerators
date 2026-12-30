@@ -4,6 +4,7 @@ package io.github.sapporo1101.appgen.client;
 import appeng.client.InitScreens;
 import appeng.core.localization.Tooltips;
 import io.github.sapporo1101.appgen.client.gui.*;
+import io.github.sapporo1101.appgen.client.item.FluxFillLevelProperty;
 import io.github.sapporo1101.appgen.client.render.PatternBufferRenderer;
 import io.github.sapporo1101.appgen.client.render.SpatialCollapseGeneratorRenderer;
 import io.github.sapporo1101.appgen.common.AGSingletons;
@@ -19,6 +20,7 @@ import net.minecraft.world.item.component.TooltipDisplay;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
 import net.neoforged.neoforge.event.entity.player.ItemTooltipEvent;
 
 import java.util.ArrayList;
@@ -43,6 +45,11 @@ public class ClientRegistryHandler {
     public void registerRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerBlockEntityRenderer(AGSingletons.PATTERN_BUFFER.get().getBlockEntityType(), PatternBufferRenderer::new);
         event.registerBlockEntityRenderer(AGSingletons.SPATIAL_COLLAPSE_GENERATOR.get().getBlockEntityType(), SpatialCollapseGeneratorRenderer::new);
+    }
+
+    @SubscribeEvent
+    public void registerItemModelProperties(RegisterRangeSelectItemModelPropertyEvent event) {
+        event.register(FluxFillLevelProperty.ID, FluxFillLevelProperty.CODEC);
     }
 
     public void onItemTooltip(ItemTooltipEvent event) {
