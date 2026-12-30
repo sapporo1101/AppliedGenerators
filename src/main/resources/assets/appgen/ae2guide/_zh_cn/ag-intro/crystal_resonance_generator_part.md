@@ -20,6 +20,8 @@ item_ids:
 
 ## 配方
 
-<RecipeFor id="appgen:crystal_resonance_generator_part" />
+<Row>
+  <RecipeFor id="appgen:crystal_resonance_generator_part" />
 
-<Recipe id="appgen:crafting/crystal_resonance_generator_alt" />
+  <Recipe id="appgen:crafting/crystal_resonance_generator_alt" />
+</Row>

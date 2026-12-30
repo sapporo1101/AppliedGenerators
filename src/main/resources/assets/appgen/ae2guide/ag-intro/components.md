@@ -40,3 +40,27 @@ item_ids:
 They are used to craft [Singularity Generators](appgen:ag-intro/singularity_generators.md)
 and [Flux Generators](appgen:ag-intro/flux_generators.md).
 
+## Recipes
+
+<Row>
+  <RecipeFor id="appgen:generating_component_1k" />
+
+  <RecipeFor id="appgen:generating_component_4k" />
+
+  <RecipeFor id="appgen:generating_component_16k" />
+
+  <RecipeFor id="appgen:generating_component_64k" />
+
+  <RecipeFor id="appgen:generating_component_256k" />
+
+  <RecipeFor id="appgen:generating_component_1m" />
+
+  <RecipeFor id="appgen:generating_component_4m" />
+
+  <RecipeFor id="appgen:generating_component_16m" />
+
+  <RecipeFor id="appgen:generating_component_64m" />
+
+  <RecipeFor id="appgen:generating_component_256m" />
+</Row>
+

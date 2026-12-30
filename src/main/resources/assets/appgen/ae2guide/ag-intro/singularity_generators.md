@@ -79,3 +79,57 @@ The Singularity Generators support the following [upgrades](ae2:items-blocks-mac
 
 -   <ItemLink id="ae2:speed_card" /> increases the generation speed of the Singularity Generator by +5%, for a max of +15%, or 115% of the base generation speed.
 -   <ItemLink id="ae2:energy_card" /> increases the FE generation per singularity by +10%, for a max of +30%, or 130% of the base FE generation.
+
+## Recipes
+
+### Frame
+
+<RecipeFor id="appgen:singularity_generator_frame" />
+
+### Direct Crafting
+
+<Row>
+  <Recipe id="appgen:crafting/singularity_generator_1k" />
+
+  <Recipe id="appgen:crafting/singularity_generator_4k" />
+
+  <Recipe id="appgen:crafting/singularity_generator_16k" />
+
+  <Recipe id="appgen:crafting/singularity_generator_64k" />
+
+  <Recipe id="appgen:crafting/singularity_generator_256k" />
+
+  <Recipe id="appgen:crafting/singularity_generator_1m" />
+
+  <Recipe id="appgen:crafting/singularity_generator_4m" />
+
+  <Recipe id="appgen:crafting/singularity_generator_16m" />
+
+  <Recipe id="appgen:crafting/singularity_generator_64m" />
+
+  <Recipe id="appgen:crafting/singularity_generator_256m" />
+</Row>
+
+### Frame Assembly
+
+<Row>
+  <Recipe id="appgen:crafting/singularity_generator_1k_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_4k_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_16k_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_64k_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_256k_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_1m_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_4m_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_16m_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_64m_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_256m_assembly" />
+</Row>

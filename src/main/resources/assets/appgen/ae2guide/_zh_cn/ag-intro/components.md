@@ -39,3 +39,27 @@ item_ids:
 
 用于合成[奇点发电机](appgen:ag-intro/singularity_generators.md)和[AE发电机](appgen:ag-intro/flux_generators.md).
 
+## 配方
+
+<Row>
+  <RecipeFor id="appgen:generating_component_1k" />
+
+  <RecipeFor id="appgen:generating_component_4k" />
+
+  <RecipeFor id="appgen:generating_component_16k" />
+
+  <RecipeFor id="appgen:generating_component_64k" />
+
+  <RecipeFor id="appgen:generating_component_256k" />
+
+  <RecipeFor id="appgen:generating_component_1m" />
+
+  <RecipeFor id="appgen:generating_component_4m" />
+
+  <RecipeFor id="appgen:generating_component_16m" />
+
+  <RecipeFor id="appgen:generating_component_64m" />
+
+  <RecipeFor id="appgen:generating_component_256m" />
+</Row>
+

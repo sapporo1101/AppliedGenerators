@@ -38,3 +38,11 @@ They all have 36 slots, so the total capacity is calculated by multiplying the c
 ## Settings
 
 The Flux Cells can send FE to adjacent energy storage blocks.
+
+## Recipes
+
+<Row>
+  <RecipeFor id="appgen:flux_cell" />
+
+  <RecipeFor id="appgen:dense_flux_cell" />
+</Row>

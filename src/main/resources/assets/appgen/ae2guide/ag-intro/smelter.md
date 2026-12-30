@@ -29,3 +29,7 @@ The Smelter supports the following [upgrades](ae2:items-blocks-machines/upgrade_
     (The AE consumption per item does not change.)
 
 -   <ItemLink id="appgen:stack_processing_card" /> allows the Smelter to smelt entire stacks of items at once, rather than one item at a time.
+
+## Recipe
+
+<RecipeFor id="appgen:smelter" />

@@ -29,3 +29,7 @@ AE熔炉支持以下[升级](ae2:items-blocks-machines/upgrade_cards.md)，包�
 （每个物品消耗的AE不变。）
 
 -   <ItemLink id="appgen:stack_processing_card" /> 允许AE熔炉一次烧炼整组物品，而不是每次只烧炼一个。
+
+## 配方
+
+<RecipeFor id="appgen:smelter" />

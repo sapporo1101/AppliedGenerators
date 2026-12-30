@@ -17,3 +17,7 @@ item_ids:
 既是能量源，亦是众多造物应用的催化剂。。”*
 
 应用发电机方块和物品的主要合成材料之一。
+
+## 配方
+
+<Recipe id="appgen:crafting/ember_crystal" />

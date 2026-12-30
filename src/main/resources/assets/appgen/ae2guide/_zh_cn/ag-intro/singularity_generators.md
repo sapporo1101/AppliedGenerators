@@ -73,3 +73,57 @@ item_ids:
 
 -   <ItemLink id="ae2:speed_card" /> 提升5%的产能速率，最多提升15%（即原速率的115%）。
 -   <ItemLink id="ae2:energy_card" /> 提升10%的产能效率，最多提升30%（即原效率的130%）。
+
+## 配方
+
+### 框架
+
+<RecipeFor id="appgen:singularity_generator_frame" />
+
+### 直接合成
+
+<Row>
+  <Recipe id="appgen:crafting/singularity_generator_1k" />
+
+  <Recipe id="appgen:crafting/singularity_generator_4k" />
+
+  <Recipe id="appgen:crafting/singularity_generator_16k" />
+
+  <Recipe id="appgen:crafting/singularity_generator_64k" />
+
+  <Recipe id="appgen:crafting/singularity_generator_256k" />
+
+  <Recipe id="appgen:crafting/singularity_generator_1m" />
+
+  <Recipe id="appgen:crafting/singularity_generator_4m" />
+
+  <Recipe id="appgen:crafting/singularity_generator_16m" />
+
+  <Recipe id="appgen:crafting/singularity_generator_64m" />
+
+  <Recipe id="appgen:crafting/singularity_generator_256m" />
+</Row>
+
+### 框架组装
+
+<Row>
+  <Recipe id="appgen:crafting/singularity_generator_1k_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_4k_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_16k_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_64k_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_256k_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_1m_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_4m_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_16m_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_64m_assembly" />
+
+  <Recipe id="appgen:crafting/singularity_generator_256m_assembly" />
+</Row>

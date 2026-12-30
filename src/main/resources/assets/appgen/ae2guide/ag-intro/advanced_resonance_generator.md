@@ -26,6 +26,10 @@ Just like an <ItemLink id="ae2:interface" /> or <ItemLink id="ae2:pattern_provid
 
 ## Recipes
 
-<RecipeFor id="appgen:advanced_resonance_generator" />
+<Row>
+  <Recipe id="appgen:crafting/advanced_resonance_generator" />
 
-<RecipeFor id="appgen:advanced_resonance_generator_part" />
+  <Recipe id="appgen:crafting/advanced_resonance_generator_part" />
+
+  <Recipe id="appgen:crafting/advanced_resonance_generator_alt" />
+</Row>

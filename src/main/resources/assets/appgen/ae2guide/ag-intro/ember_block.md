@@ -14,3 +14,7 @@ item_ids:
 <BlockImage id="appgen:ember_block" scale="8" />
 
 A storage block for <ItemLink id="appgen:ember_crystal" />.
+
+## Recipe
+
+<RecipeFor id="appgen:ember_block" />

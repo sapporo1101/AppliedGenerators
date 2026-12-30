@@ -37,3 +37,11 @@ item_ids:
 ## 设置
 
 通量元件能够向相邻的储能方块输送FE。
+
+## 配方
+
+<Row>
+  <RecipeFor id="appgen:flux_cell" />
+
+  <RecipeFor id="appgen:dense_flux_cell" />
+</Row>

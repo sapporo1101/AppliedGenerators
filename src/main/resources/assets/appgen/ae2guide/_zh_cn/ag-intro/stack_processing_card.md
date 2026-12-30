@@ -26,6 +26,3 @@ item_ids:
 
 每次运行都会按该配方一整组产物的能耗消耗AE，与本次实际处理的物品数量无关。
 
-## 配方
-
-<RecipeFor id="appgen:stack_processing_card" />

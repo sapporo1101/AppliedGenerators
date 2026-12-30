@@ -29,6 +29,3 @@ per operation.
 Every operation consumes the same amount of AE as a full stack-sized batch for that recipe, regardless of how many items
 are actually processed in that cycle.
 
-## Recipe
-
-<RecipeFor id="appgen:stack_processing_card" />

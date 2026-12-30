@@ -53,3 +53,7 @@ A <ItemLink id="ae2:redstone_card" /> adds a Keep Signal button to the toolbar, 
 **Middle-click** a storage slot to open a confirmation dialog and then delete whatever is stored in that slot.
 
 **Shift + Middle-click** targets the whole Buffer instead of the clicked slot.
+
+## Recipe
+
+<RecipeFor id="appgen:pattern_buffer" />
