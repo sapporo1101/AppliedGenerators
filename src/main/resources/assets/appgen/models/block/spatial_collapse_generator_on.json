@@ -1,0 +1,6 @@
+{
+    "parent": "appgen:block/spatial_collapse_generator",
+    "textures": {
+        "top_glow": "appgen:block/spatial_collapse_generator/top_glow"
+    }
+}

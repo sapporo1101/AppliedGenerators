@@ -5,6 +5,7 @@
     "compatibilityLevel": "JAVA_21",
     "refmap": "appgen.refmap.json",
     "mixins": [
+        "FallingBlockEntityMixin",
         "ItemEntityMixin"
     ],
     "client": [

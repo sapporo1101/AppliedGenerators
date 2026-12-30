@@ -1,0 +1,7 @@
+{
+    "variants": {
+        "": {
+            "model": "appgen:block/neutron_degenerate_core"
+        }
+    }
+}

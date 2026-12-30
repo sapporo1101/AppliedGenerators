@@ -18,6 +18,7 @@ import net.neoforged.fml.common.Mod;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.fml.loading.FMLEnvironment;
+import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import org.apache.logging.log4j.LogManager;
@@ -45,6 +46,7 @@ public class AppliedGenerators {
         });
         if (FMLEnvironment.dist.isClient()) {
             bus.register(ClientRegistryHandler.INSTANCE);
+            NeoForge.EVENT_BUS.addListener(ClientRegistryHandler.INSTANCE::onItemTooltip);
         }
 
         bus.addListener(this::commonSetup);

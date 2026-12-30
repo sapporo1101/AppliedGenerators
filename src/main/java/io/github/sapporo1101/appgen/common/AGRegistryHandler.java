@@ -100,6 +100,7 @@ public class AGRegistryHandler extends RegistryHandler {
         Registry.register(BuiltInRegistries.MENU, AppliedGenerators.id("singularity_generator"), SingularityGeneratorMenu.TYPE);
         Registry.register(BuiltInRegistries.MENU, AppliedGenerators.id("flux_generator"), FluxGeneratorMenu.TYPE);
         Registry.register(BuiltInRegistries.MENU, AppliedGenerators.id("smelter"), SmelterMenu.TYPE);
+        Registry.register(BuiltInRegistries.MENU, AppliedGenerators.id("spatial_collapse_generator"), SpatialCollapseGeneratorMenu.TYPE);
     }
 
     private <T extends AEBaseBlockEntity> void bindTileEntity(Class<T> clazz, AEBaseEntityBlock<T> block, BlockEntityType.BlockEntitySupplier<? extends T> supplier) {
@@ -194,6 +195,8 @@ public class AGRegistryHandler extends RegistryHandler {
         Upgrades.add(AEItems.REDSTONE_CARD, AGSingletons.FLUX_GENERATOR_256M, 1, "upgrade.appgen.flux_generator");
         Upgrades.add(AEItems.SPEED_CARD, AGSingletons.SMELTER, 4);
         Upgrades.add(AGSingletons.STACK_SMELTING_CARD, AGSingletons.SMELTER, 1);
+        Upgrades.add(AEItems.SPEED_CARD, AGSingletons.SPATIAL_COLLAPSE_GENERATOR, 2);
+        Upgrades.add(AEItems.REDSTONE_CARD, AGSingletons.SPATIAL_COLLAPSE_GENERATOR, 1);
     }
 
     @SuppressWarnings("UnstableApiUsage")
