@@ -66,9 +66,9 @@ item_ids:
 
 ## 升级
 
-奇点发电机支持这些[升级](ae2:items-blocks-machines/upgrade_cards.md)：
+通量发电机支持这些[升级](ae2:items-blocks-machines/upgrade_cards.md)：
 
--   <ItemLink id="ae2:speed_card" /> 提升50%的产能速率，最高提升150%（即原速率的250%）
+-   <ItemLink id="ae2:speed_card" /> 提升5%的产能速率，最高提升15%（即原速率的115%）
 -   <ItemLink id="ae2:redstone_card" /> 允许通量发电机被红石信号启停，可用于控制FE的产出。
 
 （注意：在脉冲模式下，通量发电机不会在每次脉冲都产能。

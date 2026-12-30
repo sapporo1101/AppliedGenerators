@@ -217,8 +217,8 @@ public abstract class FluxGeneratorBlockEntity extends AENetworkedBlockEntity im
         if (this.upgrades == null) {
             return this.getBaseGeneratePerTick();
         }
-        double upgradeMultiplier = 1 + this.upgrades.getInstalledUpgrades(AEItems.SPEED_CARD) * 0.5;
-        return (long) (this.getBaseGeneratePerTick() * upgradeMultiplier);
+        int count = this.upgrades.getInstalledUpgrades(AEItems.SPEED_CARD);
+        return (this.getBaseGeneratePerTick() * (100L + count * 5L) + 50L) / 100L;
     }
 
     public long sendFEToNetwork(long amount) {
