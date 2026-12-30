@@ -2,11 +2,14 @@
     "required": true,
     "minVersion": "0.8",
     "package": "io.github.sapporo1101.appgen.mixin",
+    "plugin": "io.github.sapporo1101.appgen.mixin.AGMixinPlugin",
     "compatibilityLevel": "JAVA_21",
     "refmap": "appgen.refmap.json",
     "mixins": [
         "FallingBlockEntityMixin",
-        "ItemEntityMixin"
+        "InscriberBlockEntityMixin",
+        "ItemEntityMixin",
+        "extendedae.RecipeExecutorMixin"
     ],
     "client": [
         "AbstractContainerScreenMixin",

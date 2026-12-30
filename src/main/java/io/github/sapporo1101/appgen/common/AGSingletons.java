@@ -11,7 +11,7 @@ import io.github.sapporo1101.appgen.common.blocks.*;
 import io.github.sapporo1101.appgen.common.blocks.networking.FluxCellBlockItem;
 import io.github.sapporo1101.appgen.common.items.CommonItem;
 import io.github.sapporo1101.appgen.common.items.SpatialCollapseCellItem;
-import io.github.sapporo1101.appgen.common.items.StackSmeltingCardItem;
+import io.github.sapporo1101.appgen.common.items.StackProcessingCardItem;
 import io.github.sapporo1101.appgen.common.parts.ResonanceGeneratorPart;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.nbt.CompoundTag;
@@ -84,7 +84,7 @@ public class AGSingletons {
     public static CommonItem COMPONENT_16M;
     public static CommonItem COMPONENT_64M;
     public static CommonItem COMPONENT_256M;
-    public static StackSmeltingCardItem STACK_SMELTING_CARD;
+    public static StackProcessingCardItem STACK_PROCESSING_CARD;
     public static CommonItem SPATIAL_COLLAPSE_CELL_HOUSING;
     public static CommonItem SPATIAL_COLLAPSE_COMPONENT_1;
     public static CommonItem SPATIAL_COLLAPSE_COMPONENT_2;
@@ -162,7 +162,7 @@ public class AGSingletons {
         COMPONENT_16M = new CommonItem();
         COMPONENT_64M = new CommonItem();
         COMPONENT_256M = new CommonItem();
-        STACK_SMELTING_CARD = new StackSmeltingCardItem();
+        STACK_PROCESSING_CARD = new StackProcessingCardItem();
         SPATIAL_COLLAPSE_CELL_HOUSING = new CommonItem();
         SPATIAL_COLLAPSE_COMPONENT_1 = new CommonItem();
         SPATIAL_COLLAPSE_COMPONENT_2 = new CommonItem();
@@ -241,7 +241,7 @@ public class AGSingletons {
         regHandler.item("generating_component_16m", COMPONENT_16M);
         regHandler.item("generating_component_64m", COMPONENT_64M);
         regHandler.item("generating_component_256m", COMPONENT_256M);
-        regHandler.item("stack_smelting_card", STACK_SMELTING_CARD);
+        regHandler.item("stack_processing_card", STACK_PROCESSING_CARD);
         regHandler.item("spatial_collapse_cell_housing", SPATIAL_COLLAPSE_CELL_HOUSING);
         regHandler.item("spatial_collapse_component_1", SPATIAL_COLLAPSE_COMPONENT_1);
         regHandler.item("spatial_collapse_component_2", SPATIAL_COLLAPSE_COMPONENT_2);

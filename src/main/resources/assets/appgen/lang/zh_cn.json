@@ -62,7 +62,7 @@
     "item.appgen.generating_component_16m": "16M ME产能组件",
     "item.appgen.generating_component_64m": "64M ME产能组件",
     "item.appgen.generating_component_256m": "256M ME产能组件",
-    "item.appgen.stack_smelting_card": "批量烧炼卡",
+    "item.appgen.stack_processing_card": "批量处理卡",
     "item.appgen.crystal_resonance_generator_part": "水晶谐振发电机",
     "item.appgen.advanced_resonance_generator_part": "高级谐振发电机",
     "item.appgen.spatial_collapse_cell_housing": "空间坍缩元件外壳",

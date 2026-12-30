@@ -270,7 +270,7 @@ public class SmelterBlockEntity extends AENetworkedPoweredBlockEntity implements
     private static boolean smelt(RegistryAccess registryAccess, @Nullable RecipeHolder<?> recipe, ItemStack inputStack, ItemStack outputStack, SmelterBlockEntity smelter) {
         if (recipe != null && canSmelt(registryAccess, recipe, inputStack, outputStack, smelter)) {
             ItemStack resultStack = ((AbstractCookingRecipe) recipe.value()).assemble(new SingleRecipeInput(inputStack), registryAccess);
-            int smeltingCount = smelter.isUpgradedWith(AGSingletons.STACK_SMELTING_CARD) ? getMaxSmeltingCount(inputStack, outputStack, resultStack) : 1;
+            int smeltingCount = smelter.isUpgradedWith(AGSingletons.STACK_PROCESSING_CARD) ? getMaxSmeltingCount(inputStack, outputStack, resultStack) : 1;
             if (smeltingCount <= 0 || smeltingCount > inputStack.getCount()) return false;
             if (outputStack.isEmpty()) {
                 resultStack.setCount(Math.min(resultStack.getCount() * smeltingCount, Math.min(resultStack.getMaxStackSize(), STACK_SIZE)));
@@ -308,7 +308,7 @@ public class SmelterBlockEntity extends AENetworkedPoweredBlockEntity implements
                     case 1 -> 2; // 100 ticks
                     case 2 -> 4; // 50 ticks
                     case 3 -> 8; // 25 ticks
-                    case 4 -> 16; // 12 ticks
+                    case 4 -> 16; // 13 ticks
                     default -> 1; // 200 ticks
                 };
 
@@ -364,7 +364,7 @@ public class SmelterBlockEntity extends AENetworkedPoweredBlockEntity implements
     }
 
     private static int getAePerOperation(Level level, SmelterBlockEntity smelter) {
-        return (smelter.isUpgradedWith(AGSingletons.STACK_SMELTING_CARD) ? 64 : 1) * AE_PER_TICK * getMaxProgress(level, smelter);
+        return (smelter.isUpgradedWith(AGSingletons.STACK_PROCESSING_CARD) ? 64 : 1) * AE_PER_TICK * getMaxProgress(level, smelter);
     }
 
     @Override

@@ -842,13 +842,13 @@ public class AGRecipeProvider extends RecipeProvider {
                 .input(AEItems.CERTUS_QUARTZ_CRYSTAL, 2)
                 .fluid(Fluids.WATER, 100)
                 .save(recipeOutput, AppliedGenerators.id("synthesizer/cable_anchor"));
-        // Stack Smelting Card
-        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.STACK_SMELTING_CARD, 1, 500000)
+        // Stack Processing Card
+        GenesisSynthesizerRecipeBuilder.synthesize(AGSingletons.STACK_PROCESSING_CARD, 1, 500000)
                 .input(AGSingletons.EMBER_CRYSTAL_CHARGED, 200)
                 .input(AEItems.ADVANCED_CARD)
                 .input(Items.NETHERITE_BLOCK)
                 .fluid(Fluids.LAVA, 5000)
-                .save(recipeOutput, AppliedGenerators.id("synthesizer/stack_smelting_card"));
+                .save(recipeOutput, AppliedGenerators.id("synthesizer/stack_processing_card"));
         // Singularity (From Reaction Chamber)
         GenesisSynthesizerRecipeBuilder.synthesize(AEItems.SINGULARITY, 1, 1000000)
                 .input(AEItems.MATTER_BALL, 64)
