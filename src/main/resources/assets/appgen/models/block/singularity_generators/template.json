@@ -1,44 +1,41 @@
 {
-    "credit": "Made with Blockbench",
     "parent": "block/block",
     "render_type": "cutout",
     "textures": {
-        "top": "appgen:block/generators/top_singularity",
         "bottom": "ae2:block/generics/bottom",
-        "front": "appgen:block/generators/front",
-        "side": "ae2:block/generics/side",
-        "back": "ae2:block/generics/back",
-        "quantum_light": "#quantum_light",
-        "overlay": "#overlay",
-        "overlay_on": "#overlay_on",
-        "particle": "appgen:block/generators/front"
+        "particle": "#front"
     },
     "elements": [
         {
-            "name": "overlay_on",
+            "name": "glow",
             "from": [-0.005, -0.005, -0.005],
             "to": [16.005, 16.005, 16.005],
+            "shade": false,
+            "light_emission": 15,
             "faces": {
                 "north": {
                     "uv": [0, 0, 16, 16],
-                    "texture": "#overlay_on",
+                    "texture": "#front_on",
                     "cullface": "north"
-                }
-            }
-        },
-        {
-            "name": "overlay",
-            "from": [-0.005, -0.005, -0.005],
-            "to": [16.005, 16.005, 16.005],
-            "faces": {
-                "north": {
+                },
+                "east": {
                     "uv": [0, 0, 16, 16],
-                    "texture": "#overlay",
-                    "cullface": "north"
+                    "texture": "#side_on",
+                    "cullface": "east"
+                },
+                "south": {
+                    "uv": [0, 0, 16, 16],
+                    "texture": "#side_on",
+                    "cullface": "south"
+                },
+                "west": {
+                    "uv": [0, 0, 16, 16],
+                    "texture": "#side_on",
+                    "cullface": "west"
                 },
                 "up": {
                     "uv": [0, 0, 16, 16],
-                    "texture": "#quantum_light",
+                    "texture": "#top_on",
                     "cullface": "up"
                 }
             }
@@ -54,13 +51,13 @@
                     "cullface": "north"
                 },
                 "east": {
-                    "uv": [16, 0, 0, 16],
+                    "uv": [0, 0, 16, 16],
                     "texture": "#side",
                     "cullface": "east"
                 },
                 "south": {
                     "uv": [0, 0, 16, 16],
-                    "texture": "#back",
+                    "texture": "#side",
                     "cullface": "south"
                 },
                 "west": {

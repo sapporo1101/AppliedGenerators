@@ -1,40 +1,38 @@
 {
-    "credit": "Made with Blockbench",
     "parent": "block/block",
     "render_type": "cutout",
     "textures": {
         "top": "appgen:block/generators/top_opened",
         "bottom": "ae2:block/generics/bottom",
-        "flux": "#flux",
-        "front": "appgen:block/generators/front",
-        "side": "ae2:block/generics/side",
-        "back": "ae2:block/generics/back",
-        "overlay": "#overlay",
-        "overlay_on": "#overlay_on",
-        "particle": "appgen:block/generators/front"
+        "particle": "#front"
     },
     "elements": [
         {
-            "name": "overlay_on",
+            "name": "glow",
             "from": [-0.005, -0.005, -0.005],
             "to": [16.005, 16.005, 16.005],
+            "shade": false,
+            "light_emission": 15,
             "faces": {
                 "north": {
                     "uv": [0, 0, 16, 16],
-                    "texture": "#overlay_on",
+                    "texture": "#front_on",
                     "cullface": "north"
-                }
-            }
-        },
-        {
-            "name": "overlay",
-            "from": [-0.005, -0.005, -0.005],
-            "to": [16.005, 16.005, 16.005],
-            "faces": {
-                "north": {
+                },
+                "east": {
                     "uv": [0, 0, 16, 16],
-                    "texture": "#overlay",
-                    "cullface": "north"
+                    "texture": "#side_on",
+                    "cullface": "east"
+                },
+                "south": {
+                    "uv": [0, 0, 16, 16],
+                    "texture": "#side_on",
+                    "cullface": "south"
+                },
+                "west": {
+                    "uv": [0, 0, 16, 16],
+                    "texture": "#side_on",
+                    "cullface": "west"
                 }
             }
         },
@@ -49,13 +47,13 @@
                     "cullface": "north"
                 },
                 "east": {
-                    "uv": [16, 0, 0, 16],
+                    "uv": [0, 0, 16, 16],
                     "texture": "#side",
                     "cullface": "east"
                 },
                 "south": {
                     "uv": [0, 0, 16, 16],
-                    "texture": "#back",
+                    "texture": "#side",
                     "cullface": "south"
                 },
                 "west": {
@@ -76,14 +74,23 @@
             }
         },
         {
+            "name": "flux glow",
+            "from": [3, 14, 3],
+            "to": [13, 15.005, 13],
+            "shade": false,
+            "light_emission": 15,
+            "faces": {
+                "up": {
+                    "uv": [3, 3, 13, 13],
+                    "texture": "#flux_on",
+                    "cullface": "up"
+                }
+            }
+        },
+        {
             "name": "flux",
             "from": [3, 14, 3],
             "to": [13, 15, 13],
-            "rotation": {
-                "angle": 0,
-                "axis": "y",
-                "origin": [3, -1, 3]
-            },
             "faces": {
                 "up": {
                     "uv": [3, 3, 13, 13],
@@ -96,11 +103,6 @@
             "name": "west",
             "from": [2, 15, 3],
             "to": [3, 16, 13],
-            "rotation": {
-                "angle": 0,
-                "axis": "y",
-                "origin": [1, 14, 3]
-            },
             "faces": {
                 "east": {
                     "uv": [2, 3, 3, 13],
@@ -111,18 +113,13 @@
             }
         },
         {
-            "name": "south",
-            "from": [3, 15, 13],
-            "to": [13, 16, 14],
-            "rotation": {
-                "angle": 0,
-                "axis": "y",
-                "origin": [3, 14, 15]
-            },
+            "name": "east",
+            "from": [13, 15, 3],
+            "to": [14, 16, 13],
             "faces": {
-                "north": {
-                    "uv": [3, 13, 13, 14],
-                    "rotation": 180,
+                "west": {
+                    "uv": [14, 13, 13, 3],
+                    "rotation": 90,
                     "texture": "#top",
                     "cullface": "up"
                 }
@@ -132,11 +129,6 @@
             "name": "north",
             "from": [3, 15, 2],
             "to": [13, 16, 3],
-            "rotation": {
-                "angle": 0,
-                "axis": "y",
-                "origin": [13, 14, 1]
-            },
             "faces": {
                 "south": {
                     "uv": [3, 2, 13, 3],
@@ -146,18 +138,13 @@
             }
         },
         {
-            "name": "east",
-            "from": [13, 15, 3],
-            "to": [14, 16, 13],
-            "rotation": {
-                "angle": 0,
-                "axis": "y",
-                "origin": [12, 14, 3]
-            },
+            "name": "south",
+            "from": [3, 15, 13],
+            "to": [13, 16, 14],
             "faces": {
-                "west": {
-                    "uv": [14, 13, 13, 3],
-                    "rotation": 90,
+                "north": {
+                    "uv": [3, 13, 13, 14],
+                    "rotation": 180,
                     "texture": "#top",
                     "cullface": "up"
                 }
