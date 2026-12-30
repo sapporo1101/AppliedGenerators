@@ -39,7 +39,7 @@ public abstract class AbstractContainerScreenMixin<T extends AbstractContainerMe
             }
 
             // restrict pattern slot
-            if (slot == patternBufferScreen.getMenu().patternSlot && patternBufferScreen.getMenu().getHost().isPatternSlotLocked()) {
+            if (slot == patternBufferScreen.getMenu().patternSlot && patternBufferScreen.getMenu().isPatternSlotLocked()) {
                 ci.cancel();
             }
         }

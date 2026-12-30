@@ -9,9 +9,11 @@ import io.github.sapporo1101.appgen.client.button.AGServerSettingToggleButton;
 import io.github.sapporo1101.appgen.client.gui.subgui.PatternBufferClearConfirmScreen;
 import io.github.sapporo1101.appgen.menu.PatternBufferMenu;
 import io.github.sapporo1101.appgen.menu.slots.PatternBufferInvSlot;
+import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 
 public class PatternBufferScreen extends UpgradeableScreen<PatternBufferMenu> {
     private static final int MIDDLE_BUTTON = 2;
@@ -39,6 +41,18 @@ public class PatternBufferScreen extends UpgradeableScreen<PatternBufferMenu> {
         }
 
         return super.mouseClicked(mouseX, mouseY, button);
+    }
+
+    @Override
+    public void renderSlot(GuiGraphics guiGraphics, Slot s) {
+        boolean locked = s == this.menu.patternSlot && this.menu.isPatternSlotLocked();
+        if (locked) {
+            LockedSlotRenderer.drawBackground(guiGraphics, s);
+        }
+        super.renderSlot(guiGraphics, s);
+        if (locked) {
+            LockedSlotRenderer.drawForeground(guiGraphics, s);
+        }
     }
 
     @Override
