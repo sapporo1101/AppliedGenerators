@@ -1,3 +1,29 @@
 {
-    "parent": "appgen:block/flux_cells/4"
+    "parent": "appgen:block/flux_cells/0",
+    "overrides": [
+        {
+            "predicate": {
+                "appgen:flux_fill_level": 0.25
+            },
+            "model": "appgen:block/flux_cells/1"
+        },
+        {
+            "predicate": {
+                "appgen:flux_fill_level": 0.5
+            },
+            "model": "appgen:block/flux_cells/2"
+        },
+        {
+            "predicate": {
+                "appgen:flux_fill_level": 0.75
+            },
+            "model": "appgen:block/flux_cells/3"
+        },
+        {
+            "predicate": {
+                "appgen:flux_fill_level": 0.99
+            },
+            "model": "appgen:block/flux_cells/4"
+        }
+    ]
 }

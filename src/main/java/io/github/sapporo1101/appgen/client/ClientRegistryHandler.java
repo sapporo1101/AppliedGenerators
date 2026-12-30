@@ -12,6 +12,7 @@ import io.github.sapporo1101.appgen.common.AGSingletons;
 import io.github.sapporo1101.appgen.common.blockentities.PatternBufferBlockEntity;
 import io.github.sapporo1101.appgen.common.blockentities.SpatialCollapseGeneratorBlockEntity;
 import io.github.sapporo1101.appgen.common.blocks.DegenerateCoreBlock;
+import io.github.sapporo1101.appgen.common.blocks.networking.FluxCellBlockItem;
 import io.github.sapporo1101.appgen.common.items.SpatialCollapseCellItem;
 import io.github.sapporo1101.appgen.menu.*;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
@@ -62,6 +63,11 @@ public class ClientRegistryHandler {
                     (stack, level, entity, seed) -> stack.has(AGComponents.SPATIAL_COLLAPSE_DATA) ? 1.0F : 0.0F);
             ItemProperties.register(AGSingletons.SPATIAL_COLLAPSE_CELL_4, filledProp,
                     (stack, level, entity, seed) -> stack.has(AGComponents.SPATIAL_COLLAPSE_DATA) ? 1.0F : 0.0F);
+            ResourceLocation fluxFillProp = AppliedGenerators.id("flux_fill_level");
+            ItemProperties.register(AGSingletons.FLUX_CELL.asItem(), fluxFillProp,
+                    (stack, level, entity, seed) -> stack.getItem() instanceof FluxCellBlockItem cell ? (float) cell.getFillLevel(stack) : 0.0F);
+            ItemProperties.register(AGSingletons.DENSE_FLUX_CELL.asItem(), fluxFillProp,
+                    (stack, level, entity, seed) -> stack.getItem() instanceof FluxCellBlockItem cell ? (float) cell.getFillLevel(stack) : 0.0F);
         });
     }
 

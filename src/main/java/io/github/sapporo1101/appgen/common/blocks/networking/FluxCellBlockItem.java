@@ -42,6 +42,11 @@ public class FluxCellBlockItem extends AEBaseBlockItem {
         );
     }
 
+    public double getFillLevel(ItemStack stack) {
+        double maxEnergy = this.getMaxFE();
+        return maxEnergy > 0 ? this.getStoredFE(stack) / maxEnergy : 0;
+    }
+
     private double getStoredFE(ItemStack stack) {
         return stack.getOrDefault(AGComponents.STORED_ENERGY, 0.0);
     }
