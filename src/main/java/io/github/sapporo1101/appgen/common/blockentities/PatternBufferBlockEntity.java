@@ -466,6 +466,10 @@ public class PatternBufferBlockEntity extends AEBaseBlockEntity implements Inter
             return inputs;
         }
 
+        public boolean hasInput(int slot) {
+            return slot >= 0 && slot < this.inputs.size() && !this.inputs.get(slot).isEmpty();
+        }
+
         public boolean isRecipeSatisfied() {
             if (PatternBufferBlockEntity.this.patternInv.isEmpty()) return false;
             if (this.inputs.isEmpty()) return false;
