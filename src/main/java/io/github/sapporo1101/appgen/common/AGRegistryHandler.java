@@ -157,7 +157,7 @@ public class AGRegistryHandler extends RegistryHandler {
 
     public void registerTab(Registry<CreativeModeTab> registry) {
         var tab = CreativeModeTab.builder()
-                .icon(() -> new ItemStack(AGSingletons.SINGULARITY_GENERATOR_1K))
+                .icon(() -> new ItemStack(AGSingletons.FLUX_GENERATOR_1K))
                 .title(Component.translatable("itemGroup.appgen"))
                 .displayItems((p, o) -> {
                     for (DeferredHolder<Item, ? extends Item> entry : this.items.getEntries()) {
