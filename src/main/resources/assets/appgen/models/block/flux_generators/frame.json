@@ -1,0 +1,8 @@
+{
+    "parent": "appgen:block/flux_generators/template",
+    "textures": {
+        "flux": "appgen:block/generators/flux_off",
+        "overlay": "appgen:block/utils/transparent",
+        "overlay_on": "appgen:block/utils/transparent"
+    }
+}

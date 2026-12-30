@@ -7,6 +7,7 @@ categories:
   - blocks
   - generators
 item_ids:
+  - appgen:singularity_generator_frame
   - appgen:singularity_generator_1k
   - appgen:singularity_generator_4k
   - appgen:singularity_generator_16k
@@ -39,6 +40,8 @@ item_ids:
 </Column>
 
 奇点发电机是一种能够通过消耗<ItemLink id="ae2:singularity" />生产FE的高能设备。
+
+奇点发电机可以直接合成，也可以在合成台或直接对着放置好的<ItemLink id="appgen:singularity_generator_frame" />右键安装任意[产能组件](appgen:ag-intro/components.md)。手持其他组件右键已放置的发电机可直接替换，空手潜行右键可拆下组件还原为框架，手持发电机对着空气潜行右键也可直接拆解。
 
 ## FE产能
 

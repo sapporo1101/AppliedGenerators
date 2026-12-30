@@ -32,6 +32,7 @@ import io.github.sapporo1101.appgen.api.AGComponents;
 import io.github.sapporo1101.appgen.api.AGSettings;
 import io.github.sapporo1101.appgen.common.AGSingletons;
 import io.github.sapporo1101.appgen.common.blockentities.interfaces.IEnergyExtractor;
+import io.github.sapporo1101.appgen.common.blocks.SpatialCollapseGeneratorBlock;
 import io.github.sapporo1101.appgen.common.items.SpatialCollapseCellItem;
 import io.github.sapporo1101.appgen.common.items.SpatialCollapseData;
 import io.github.sapporo1101.appgen.menu.helper.DirectionSet;
@@ -81,12 +82,19 @@ public class SpatialCollapseGeneratorBlockEntity extends AENetworkedInvBlockEnti
 
     public SpatialCollapseGeneratorBlockEntity(BlockEntityType<?> blockEntityType, BlockPos pos, BlockState blockState) {
         super(blockEntityType, pos, blockState);
+        this.isOn = blockState.hasProperty(SpatialCollapseGeneratorBlock.ACTIVE) && blockState.getValue(SpatialCollapseGeneratorBlock.ACTIVE);
         this.getMainNode().setIdlePowerUsage(0F).setFlags(GridFlags.REQUIRE_CHANNEL).addService(IGridTickable.class, this);
         this.upgrades = UpgradeInventories.forMachine(AGSingletons.SPATIAL_COLLAPSE_GENERATOR, 3, this::upgradeSetChanged);
         this.configManager = IConfigManager.builder(this::onConfigChanged)
                 .registerSetting(AGSettings.ME_EXPORT, YesNo.YES)
                 .registerSetting(Settings.REDSTONE_CONTROLLED, RedstoneMode.IGNORE)
                 .build();
+    }
+
+    @Override
+    public void onReady() {
+        super.onReady();
+        this.updateBlockEntity(this.shouldUpdateIsOn());
     }
 
     @Override
@@ -467,7 +475,9 @@ public class SpatialCollapseGeneratorBlockEntity extends AENetworkedInvBlockEnti
 
     public boolean shouldUpdateIsOn() {
         boolean active = this.isGenerating();
-        return this.isOn != active;
+        boolean stateMatches = this.getBlockState().hasProperty(SpatialCollapseGeneratorBlock.ACTIVE)
+                && this.getBlockState().getValue(SpatialCollapseGeneratorBlock.ACTIVE) == active;
+        return this.isOn != active || !stateMatches;
     }
 
     public void updateBlockEntity(boolean condition) {
