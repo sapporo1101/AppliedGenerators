@@ -4,19 +4,37 @@ import appeng.api.inventories.InternalInventory;
 import appeng.api.stacks.AEItemKey;
 import appeng.api.stacks.AEKey;
 import appeng.api.stacks.GenericStack;
+import appeng.client.Point;
 import appeng.menu.slot.AppEngSlot;
+import appeng.menu.slot.IOptionalSlot;
 import io.github.sapporo1101.appgen.common.blockentities.PatternBufferBlockEntity;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
-public class PatternBufferInvSlot extends AppEngSlot {
+public class PatternBufferInvSlot extends AppEngSlot implements IOptionalSlot {
 
     private final PatternBufferBlockEntity.PatternInput patternInput;
 
     public PatternBufferInvSlot(InternalInventory inv, int invSlot, PatternBufferBlockEntity.PatternInput patternInput) {
         super(inv, invSlot);
         this.patternInput = patternInput;
+    }
+
+    @Override
+    public boolean isSlotEnabled() {
+        return this.patternInput.hasInput(this.getSlotIndex())
+                || !this.getInventory().getStackInSlot(this.getSlotIndex()).isEmpty();
+    }
+
+    @Override
+    public boolean isRenderDisabled() {
+        return true;
+    }
+
+    @Override
+    public Point getBackgroundPos() {
+        return new Point(this.x - 1, this.y - 1);
     }
 
     @Override

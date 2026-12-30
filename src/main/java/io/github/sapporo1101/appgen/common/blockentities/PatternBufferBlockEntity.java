@@ -336,6 +336,10 @@ public class PatternBufferBlockEntity extends AEBaseBlockEntity implements Inter
             return inputs;
         }
 
+        public boolean hasInput(int slot) {
+            return slot >= 0 && slot < this.inputs.size() && !this.inputs.get(slot).isEmpty();
+        }
+
         public boolean isRecipeSatisfied() {
             if (PatternBufferBlockEntity.this.patternInv.isEmpty()) return false;
             if (this.inputs.isEmpty()) return false;
@@ -368,6 +372,7 @@ public class PatternBufferBlockEntity extends AEBaseBlockEntity implements Inter
         }
 
         public void readFromChildTag(ValueInput input, String name) {
+            this.inputs = new ArrayList<>();
             for (int i = 0; i < 36; i++) {
                 ValueInput.ValueInputList content = input.childrenListOrEmpty(name + "_" + i);
                 if (content.isEmpty()) break;
@@ -391,7 +396,6 @@ public class PatternBufferBlockEntity extends AEBaseBlockEntity implements Inter
     private static abstract class UpgradeInventory extends AppEngInternalInventory implements InternalInventoryHost, IUpgradeInventory {
         private final Item item;
 
-        // Cache of which upgrades are installed
         @Nullable
         private Reference2IntMap<Item> installed = null;
 
