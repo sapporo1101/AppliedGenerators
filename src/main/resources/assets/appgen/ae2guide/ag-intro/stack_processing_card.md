@@ -21,7 +21,7 @@ rather than one craft at a time.
 
 -   <ItemLink id="appgen:smelter" />
 -   <ItemLink id="ae2:inscriber" />
--   ExtendedAE machines (when ExtendedAE is installed): Circuit Slicer and Crystal Assembler
+-   ExtendedAE machines (when ExtendedAE is installed): Extended Inscriber, Circuit Slicer, and Crystal Assembler
 
 When installed, each machine processes as many crafts as its inputs and output space allow, up to one stack of outputs
 per operation.

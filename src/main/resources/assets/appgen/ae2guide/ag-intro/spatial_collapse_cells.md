@@ -24,6 +24,11 @@ item_ids:
     <ItemImage id="appgen:spatial_collapse_cell_4" scale="4" />
   </Row>
   <Row gap="2">
+    <ItemImage id="appgen:spatial_collapse_cell_1" components="appgen:spatial_collapse_data={size:[I;1,1,1],blocks:[{Name:'minecraft:stone'}]}" scale="4" />
+    <ItemImage id="appgen:spatial_collapse_cell_2" components="appgen:spatial_collapse_data={size:[I;1,1,1],blocks:[{Name:'minecraft:stone'}]}" scale="4" />
+    <ItemImage id="appgen:spatial_collapse_cell_4" components="appgen:spatial_collapse_data={size:[I;1,1,1],blocks:[{Name:'minecraft:stone'}]}" scale="4" />
+  </Row>
+  <Row gap="2">
     <ItemImage id="appgen:spatial_collapse_cell_housing" scale="4" />
     <ItemImage id="appgen:spatial_collapse_component_1" scale="4" />
     <ItemImage id="appgen:spatial_collapse_component_2" scale="4" />

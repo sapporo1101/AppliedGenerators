@@ -20,7 +20,7 @@ item_ids:
 
 -   <ItemLink id="appgen:smelter" />
 -   <ItemLink id="ae2:inscriber" />
--   ExtendedAE 机器（安装 ExtendedAE 时）：电路切片器、水晶装配器
+-   ExtendedAE 机器（安装 ExtendedAE 时）：扩展压印器、电路切片器、水晶装配器
 
 安装后，机器会根据当前输入材料与输出空间尽可能多地批量处理，单次运行上限为一组产物（最多64个）。
 

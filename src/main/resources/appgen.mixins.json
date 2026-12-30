@@ -9,6 +9,7 @@
         "FallingBlockEntityMixin",
         "InscriberBlockEntityMixin",
         "ItemEntityMixin",
+        "extendedae.InscriberThreadMixin",
         "extendedae.RecipeExecutorMixin"
     ],
     "client": [

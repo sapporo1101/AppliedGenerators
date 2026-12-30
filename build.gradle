@@ -2,7 +2,7 @@ plugins {
     id 'java-library'
     id 'maven-publish'
     id 'idea'
-    id 'net.neoforged.moddev' version '2.0.89'
+    id 'net.neoforged.moddev' version '2.0.141'
 }
 
 def gitTagProvider = providers.exec {
@@ -84,31 +84,31 @@ sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 
 dependencies {
-    implementation "org.appliedenergistics:appliedenergistics2:19.2.11"
-    implementation "org.appliedenergistics:guideme:21.1.9"
+    implementation "org.appliedenergistics:appliedenergistics2:19.2.20"
+    implementation "org.appliedenergistics:guideme:21.1.22"
     implementation "curse.maven:glodium-957920:5821676"
-    implementation "curse.maven:applied-flux-965012:6537909"
-    implementation "curse.maven:ex-pattern-provider-892005:6593839"
-    implementation "curse.maven:geckolib-388172:6304958"
-    implementation "curse.maven:advancedae-1084104:6225993"
-    implementation "mekanism:Mekanism:1.21.1-10.7.14.79"
-    implementation "maven.modrinth:jade:15.10.0+neoforge"
-    compileOnly "dev.emi:emi-neoforge:1.1.22+1.21.1:api"
+    implementation "curse.maven:applied-flux-965012:10079596"
+    implementation "curse.maven:ex-pattern-provider-892005:9884657"
+    implementation "curse.maven:geckolib-388172:9939003"
+    implementation "curse.maven:advancedae-1084104:8564177"
+    implementation "mekanism:Mekanism:1.21.1-10.7.20.86"
+    implementation "maven.modrinth:jade:15.10.6+neoforge"
+    compileOnly "dev.emi:emi-neoforge:1.1.24+1.21.1:api"
     compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:16.0.799"
-    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.22.1.316"
+    compileOnly "mezz.jei:jei-1.21.1-neoforge-api:19.76.1.484"
 
     switch (use_Xei) {
         case "emi":
-            runtimeOnly "curse.maven:emi-580555:5704405"
+            runtimeOnly "curse.maven:emi-580555:8081408"
             break
         case "rei":
             runtimeOnly "me.shedaniel:RoughlyEnoughItems-neoforge:16.0.799"
-            runtimeOnly "dev.architectury:architectury-neoforge:13.0.6"
-            runtimeOnly "curse.maven:cloth-config-348521:5424576"
+            runtimeOnly "dev.architectury:architectury-neoforge:13.0.12"
+            runtimeOnly "curse.maven:cloth-config-348521:10271212"
             break
         case "jei":
-            runtimeOnly "mezz.jei:jei-1.21.1-neoforge:19.22.1.316"
-            runtimeOnly "dev.architectury:architectury-neoforge:13.0.6"
+            runtimeOnly "mezz.jei:jei-1.21.1-neoforge:19.76.1.484"
+            runtimeOnly "dev.architectury:architectury-neoforge:13.0.12"
     }
 }
 

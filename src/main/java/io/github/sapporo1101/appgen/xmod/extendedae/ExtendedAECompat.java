@@ -17,6 +17,7 @@ public final class ExtendedAECompat {
     public static void registerUpgrades() {
         Upgrades.add(AGSingletons.STACK_PROCESSING_CARD, EAESingletons.CIRCUIT_CUTTER, 1);
         Upgrades.add(AGSingletons.STACK_PROCESSING_CARD, EAESingletons.CRYSTAL_ASSEMBLER, 1);
+        Upgrades.add(AGSingletons.STACK_PROCESSING_CARD, EAESingletons.EX_INSCRIBER, 1);
     }
 
     public static boolean hasStackCard(Object machine) {
