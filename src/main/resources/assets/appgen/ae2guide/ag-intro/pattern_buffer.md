@@ -48,6 +48,11 @@ A <ItemLink id="ae2:redstone_card" /> adds a Keep Signal button to the toolbar, 
 | ON     | From the moment the recipe is satisfied, until the storage becomes empty. | Allowed.                              | Allowed.                             |
 | LOCKED | Same as ON.                                                               | Locked until the recipe is satisfied. | Locked once the recipe is satisfied. |
 
+## Pattern Slot Lock
+
+While the Buffer contains any stored resources, the pattern slot is locked and the pattern cannot be removed or
+replaced. Empty the Buffer (or delete its contents as described below) to unlock it.
+
 ## Deleting Stored Resources
 
 **Middle-click** a storage slot to open a confirmation dialog and then delete whatever is stored in that slot.

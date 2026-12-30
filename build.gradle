@@ -60,28 +60,28 @@ neoForge {
 sourceSets.main.resources { srcDir 'src/generated/resources' }
 
 dependencies {
-    implementation "org.appliedenergistics:appliedenergistics2:26.1.14-beta"
-    implementation "org.appliedenergistics:guideme:26.1.14-beta"
+    implementation "org.appliedenergistics:appliedenergistics2:26.1.15-beta"
+    implementation "org.appliedenergistics:guideme:26.1.17-beta"
     implementation "curse.maven:glodium-957920:8196173"
     implementation "curse.maven:applied-flux-965012:10542306"
     implementation "curse.maven:ex-pattern-provider-892005:10325403"
-    implementation "curse.maven:geckolib-388172:8327201"
-    implementation "curse.maven:advancedae-1084104:8383853"
-    implementation "maven.modrinth:jade:26.1.8+neoforge"
+    implementation "curse.maven:geckolib-388172:9770647"
+    implementation "curse.maven:advancedae-1084104:8603081"
+    implementation "maven.modrinth:jade:26.1.12+neoforge"
     compileOnly "me.shedaniel:RoughlyEnoughItems-neoforge:26.1.819"
-    compileOnly "mezz.jei:jei-26.1.2-neoforge:29.54.0.122"
+    compileOnly "mezz.jei:jei-26.1.2-neoforge:29.54.0.123"
 
     switch (use_Xei) {
         case "emi":
             break
         case "rei":
             runtimeOnly "me.shedaniel:RoughlyEnoughItems-neoforge:26.1.819"
-            runtimeOnly "dev.architectury:architectury-neoforge:20.0.7"
-            runtimeOnly "curse.maven:cloth-config-348521:7817583"
+            runtimeOnly "dev.architectury:architectury-neoforge:20.2.21"
+            runtimeOnly "curse.maven:cloth-config-348521:10271460"
             break
         case "jei":
-            runtimeOnly "mezz.jei:jei-26.1.2-neoforge:29.54.0.122"
-            runtimeOnly "curse.maven:mezzconfig-1689768:9527941"
+            runtimeOnly "mezz.jei:jei-26.1.2-neoforge:29.54.0.123"
+            runtimeOnly "net.mezzdev.config:mezz_config-26.1.2-neoforge:0.7.6"
     }
 
 }
