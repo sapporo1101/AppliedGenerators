@@ -21,6 +21,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -56,22 +57,38 @@ public class SpatialCollapseGeneratorMenu extends UpgradeableMenu<SpatialCollaps
 
     private final ActionMap actions = ActionMap.create();
 
+    public final AppEngSlot cellSlot;
+
     public static final MenuType<@NotNull SpatialCollapseGeneratorMenu> TYPE = MenuTypeBuilder
             .create(SpatialCollapseGeneratorMenu::new, SpatialCollapseGeneratorBlockEntity.class)
             .buildUnregistered(AppliedGenerators.id("spatial_collapse_generator"));
 
     public SpatialCollapseGeneratorMenu(int id, Inventory playerInventory, SpatialCollapseGeneratorBlockEntity host) {
         super(TYPE, id, playerInventory, host);
-        AppEngSlot cellSlot = new AppEngSlot(host.getInternalInventory(), 0) {
+        this.cellSlot = new AppEngSlot(host.getInternalInventory(), 0) {
             @Override
             public boolean mayPickup(Player player) {
-                return !SpatialCollapseGeneratorMenu.this.processing && super.mayPickup(player);
+                return !SpatialCollapseGeneratorMenu.this.isCellSlotLocked() && super.mayPickup(player);
+            }
+
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return !SpatialCollapseGeneratorMenu.this.isCellSlotLocked() && super.mayPlace(stack);
+            }
+
+            @Override
+            public boolean isHighlightable() {
+                return !SpatialCollapseGeneratorMenu.this.isCellSlotLocked() && super.isHighlightable();
             }
         };
-        cellSlot.setIcon(Icon.BACKGROUND_SPATIAL_CELL);
-        this.addSlot(cellSlot, SlotSemantics.MACHINE_INPUT);
+        this.cellSlot.setIcon(Icon.BACKGROUND_SPATIAL_CELL);
+        this.addSlot(this.cellSlot, SlotSemantics.MACHINE_INPUT);
         this.addSlot(new OutputSlot(host.getInternalInventory(), 1, Icon.BACKGROUND_SPATIAL_CELL_NO_SHADOW), SlotSemantics.MACHINE_OUTPUT);
         this.actions.put("set_side", o -> this.setOutputSide(o.get(Direction.class), o.getBoolean()));
+    }
+
+    public boolean isCellSlotLocked() {
+        return this.isClientSide() ? this.processing : this.getHost().isProcessing();
     }
 
     private void setOutputSide(Direction side, boolean value) {

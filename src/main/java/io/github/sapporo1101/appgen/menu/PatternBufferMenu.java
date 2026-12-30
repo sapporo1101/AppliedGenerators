@@ -19,8 +19,10 @@ import io.github.sapporo1101.appgen.menu.inventory.PatternBufferMenuInventory;
 import io.github.sapporo1101.appgen.menu.slots.PatternBufferInvSlot;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 public class PatternBufferMenu extends UpgradeableMenu<PatternBufferBlockEntity> {
@@ -34,6 +36,9 @@ public class PatternBufferMenu extends UpgradeableMenu<PatternBufferBlockEntity>
     @GuiSync(2)
     public KeepSignalMode keepSignal = KeepSignalMode.OFF;
 
+    @GuiSync(3)
+    public boolean patternSlotLocked = false;
+
     public static final MenuType<@NotNull PatternBufferMenu> TYPE = MenuTypeBuilder
             .create(PatternBufferMenu::new, PatternBufferBlockEntity.class)
             .buildUnregistered(AppliedGenerators.id("pattern_buffer"));
@@ -45,10 +50,37 @@ public class PatternBufferMenu extends UpgradeableMenu<PatternBufferBlockEntity>
         for (int index = 0; index < host.getStorageInv().size(); index++) {
             this.addSlot(new PatternBufferInvSlot(new PatternBufferMenuInventory(host.getStorageInv()), index, host.getPatternInput()), SlotSemantics.STORAGE);
         }
-        this.patternSlot = new RestrictedInputSlot(RestrictedInputSlot.PlacableItemType.PROVIDER_PATTERN, new ConfigMenuInventory(host.getPatternInv()), 0);
+        this.patternSlot = new RestrictedInputSlot(RestrictedInputSlot.PlacableItemType.PROVIDER_PATTERN, new ConfigMenuInventory(host.getPatternInv()), 0) {
+            @Override
+            public boolean mayPickup(Player player) {
+                return !PatternBufferMenu.this.isPatternSlotLocked() && super.mayPickup(player);
+            }
+
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return !PatternBufferMenu.this.isPatternSlotLocked() && super.mayPlace(stack);
+            }
+
+            @Override
+            public boolean isHighlightable() {
+                return !PatternBufferMenu.this.isPatternSlotLocked() && super.isHighlightable();
+            }
+        };
         this.addSlot(patternSlot, SlotSemantics.ENCODED_PATTERN);
 
         registerClientAction(ACTION_CLEAR, ByteBufCodecs.INT, this::onClearRequested);
+    }
+
+    @Override
+    public void broadcastChanges() {
+        if (this.isServerSide()) {
+            this.patternSlotLocked = this.getHost().isPatternSlotLocked();
+        }
+        super.broadcastChanges();
+    }
+
+    public boolean isPatternSlotLocked() {
+        return this.isClientSide() ? this.patternSlotLocked : this.getHost().isPatternSlotLocked();
     }
 
     public void requestClear(int slot) {
@@ -96,7 +128,7 @@ public class PatternBufferMenu extends UpgradeableMenu<PatternBufferBlockEntity>
             int fromCount = fromSlot.getItem().getCount();
             return PatternBufferBlockEntity.canInsert(toSlot.getSlotIndex(), fromKey, fromCount, this.getHost().getPatternInput(), 0) == fromCount;
         } else if (toSlot == this.patternSlot) {
-            return !this.getHost().isPatternSlotLocked();
+            return !this.isPatternSlotLocked();
         }
         return true;
     }

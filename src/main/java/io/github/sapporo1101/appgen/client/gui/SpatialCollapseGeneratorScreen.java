@@ -27,6 +27,7 @@ import net.minecraft.client.gui.narration.NarrationElementOutput;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
@@ -70,6 +71,18 @@ public class SpatialCollapseGeneratorScreen extends UpgradeableScreen<SpatialCol
                     this.getMenu().getOutputSides(),
                     (side, value) -> AGNetworkHandler.INSTANCE.sendToServer(new CAGGenericPacket("set_side", side, value))
             ));
+        }
+    }
+
+    @Override
+    public void extractSlot(GuiGraphicsExtractor guiGraphics, Slot s, int mouseX, int mouseY) {
+        boolean locked = s == this.menu.cellSlot && this.menu.isCellSlotLocked();
+        if (locked) {
+            LockedSlotRenderer.drawBackground(guiGraphics, s);
+        }
+        super.extractSlot(guiGraphics, s, mouseX, mouseY);
+        if (locked) {
+            LockedSlotRenderer.drawForeground(guiGraphics, s);
         }
     }
 
