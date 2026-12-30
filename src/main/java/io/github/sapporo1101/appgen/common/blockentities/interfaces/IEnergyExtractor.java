@@ -20,7 +20,7 @@ public interface IEnergyExtractor {
     AEKey FE_KEY = FluxKey.of(EnergyType.FE);
 
     default long sendFEToNetwork(long amount, IGridNode node, MachineSource source) {
-        if (node == null) return 0;
+        if (node == null || amount <= 0) return 0;
 
         IGrid grid = node.getGrid();
         IStorageService storage = grid.getStorageService();
@@ -29,10 +29,9 @@ public interface IEnergyExtractor {
     }
 
     default long sendFEToAdjacentBlock(long amount, Set<Direction> outputSides, BlockPos pos, Level level) {
-        if (level == null) return 0;
+        if (level == null || amount <= 0) return 0;
 
         long sending = amount;
-        sides:
         for (Direction dir : outputSides) {
             if (sending <= 0) break;
             BlockPos targetPos = pos.relative(dir);
@@ -40,10 +39,10 @@ public interface IEnergyExtractor {
             if (storage != null && storage.canReceive()) {
                 while (sending > 0) {
                     int batch = (int) Math.min(sending, Integer.MAX_VALUE);
-                    int canInsert = storage.receiveEnergy(batch, true);
-                    if (canInsert <= 0) continue sides;
-                    int inserted = storage.receiveEnergy(canInsert, false);
-                    sending -= inserted;
+                    int inserted = storage.receiveEnergy(batch, false);
+                    if (inserted <= 0) break;
+                    sending -= Math.min(inserted, batch);
+                    if (inserted < batch) break;
                 }
             }
         }
